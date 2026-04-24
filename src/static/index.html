@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FridgeGuard Pro</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <!-- Modern Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Background Elements -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+    <div class="bg-shape shape-3"></div>
+
+    <header class="app-header glass-panel">
+        <div class="logo">
+            <i class="fas fa-snowflake logo-icon"></i> 
+            <span class="logo-text">FridgeGuard</span>
+        </div>
+        <div class="status-badge" id="system-status">
+            <div class="pulse-dot"></div> Online
+        </div>
+    </header>
+
+    <div class="notifications-container" id="toast-container"></div>
+
+    <!-- MAIN DASHBOARD TAB -->
+    <main class="container fade-in" id="tab-dashboard">
+        <!-- Live Feed Simulation -->
+        <div class="card premium-card">
+            <div class="card-header">
+                <h3><i class="fas fa-video icon-accent"></i> Live Monitor</h3>
+                <span class="cam-badge">CAM-01</span>
+            </div>
+            <div class="live-monitor">
+                <img id="live-feed-img"
+                    src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMDcwZTFlIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZpbGw9IiMzYjgyZjYiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U0lHTkFMIEFDSVRWRTwvdGV4dD48L3N2Zz4="
+                    alt="Live Feed">
+                <div class="live-overlay">
+                    <div class="blink"></div> <span>LIVE STREAM</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="stats-grid">
+            <div class="stat-box glass-panel stat-fresh">
+                <i class="fas fa-leaf stat-icon"></i>
+                <div class="stat-content">
+                    <div class="stat-number" id="count-fresh">0</div>
+                    <div class="stat-label">Fresh Items</div>
+                </div>
+            </div>
+            <div class="stat-box glass-panel stat-rotten">
+                <i class="fas fa-exclamation-triangle stat-icon"></i>
+                <div class="stat-content">
+                    <div class="stat-number" id="count-rotten">0</div>
+                    <div class="stat-label">Action Needed</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Alerts -->
+        <div class="card premium-card alerts-section">
+            <div class="card-header">
+                <h3><i class="fas fa-bell icon-accent"></i> Recent Alerts</h3>
+            </div>
+            <ul class="inventory-list" id="alerts-list">
+                <li class="inventory-item empty-state">No alerts yet. Everything looks good!</li>
+            </ul>
+        </div>
+    </main>
+
+    <!-- INVENTORY TAB -->
+    <main class="container fade-in" id="tab-inventory" style="display: none;">
+        <div class="card premium-card">
+            <div class="card-header">
+                <h3><i class="fas fa-box-open icon-accent"></i> My Fridge</h3>
+                <span class="inventory-badge">Inventory</span>
+            </div>
+            <ul class="inventory-list" id="inventory-list">
+                <!-- Items injected here -->
+            </ul>
+        </div>
+    </main>
+
+    <!-- FLOATING ACTION BUTTON -->
+    <button class="fab" onclick="openScanModal()">
+        <div class="fab-inner">
+            <i class="fas fa-camera"></i>
+        </div>
+    </button>
+
+    <!-- SCAN MODAL -->
+    <div class="modal" id="scan-modal">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3>Scan New Item</h3>
+                <button class="btn-close" onclick="closeScanModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <p class="modal-subtitle">AI-powered freshness detection</p>
+
+            <!-- Hidden File Input -->
+            <input type="file" id="file-input" accept="image/*" style="display:none" onchange="handleFileSelect(this)">
+
+            <div class="preview-area" onclick="document.getElementById('file-input').click()">
+                <img id="preview-img" style="display:none">
+                <div id="upload-placeholder">
+                    <div class="upload-icon-wrapper">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <p>Tap to Upload Photo</p>
+                </div>
+            </div>
+
+            <!-- Analysis Result -->
+            <div id="analysis-result" class="analysis-box" style="display:none;">
+                <div class="status-indicator" id="pred-badge">FRESH</div>
+                <div class="confidence-bar">
+                    <div class="confidence-fill" id="pred-conf-bar" style="width: 0%"></div>
+                </div>
+                <p id="pred-conf">Confidence: 0%</p>
+                <p id="pred-rec"></p>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn btn-outline" onclick="closeScanModal()">Cancel</button>
+                <button class="btn btn-primary" id="btn-analyze"
+                    onclick="document.getElementById('file-input').click()">
+                    <span>Select Image</span>
+                </button>
+                <button class="btn btn-success" id="btn-save" style="display:none" onclick="saveItem()">
+                    <span>Add to Fridge</span> <i class="fas fa-check"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav glass-panel">
+        <a href="#" class="nav-item active" onclick="switchTab('dashboard')">
+            <div class="nav-icon-wrapper"><i class="fas fa-home nav-icon"></i></div>
+            <span>Home</span>
+        </a>
+        <a href="#" class="nav-item" onclick="switchTab('inventory')">
+            <div class="nav-icon-wrapper"><i class="fas fa-apple-alt nav-icon"></i></div>
+            <span>Fridge</span>
+        </a>
+        <a href="#" class="nav-item">
+            <div class="nav-icon-wrapper"><i class="fas fa-cog nav-icon"></i></div>
+            <span>Settings</span>
+        </a>
+    </nav>
+
+    <script src="/static/script.js"></script>
+</body>
+
+</html>

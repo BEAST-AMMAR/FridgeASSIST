@@ -1,0 +1,65 @@
+# ============================================================================
+# docker-compose.yml - Multi-container setup (Optional)
+# ============================================================================
+
+version: '3.8'
+
+services:
+  # Main training service
+  fridge-helper-train:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fridge-helper-train
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./logs:/app/logs
+      - ./results:/app/results
+    environment:
+      PYTHONUNBUFFERED: 1
+      DEVICE: cpu  # Change to 'cuda' if GPU available
+    command: python src/train.py
+    networks:
+      - fridge-network
+    restart: on-failure
+
+  # Inference/API service (optional)
+  fridge-helper-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fridge-helper-api
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./models:/app/models
+      - ./data:/app/data
+    environment:
+      PYTHONUNBUFFERED: 1
+      FLASK_ENV: production
+      DEVICE: cpu
+    command: python src/api_server.py
+    depends_on:
+      - fridge-helper-train
+    networks:
+      - fridge-network
+    restart: on-failure
+
+networks:
+  fridge-network:
+    driver: bridge
+
+volumes:
+  data:
+  models:
+  logs:
+  results:
+
+# ============================================================================
+# Usage:
+# Build: docker-compose build
+# Run: docker-compose up -d
+# Logs: docker-compose logs -f fridge-helper-train
+# Stop: docker-compose down
+# ============================================================================
