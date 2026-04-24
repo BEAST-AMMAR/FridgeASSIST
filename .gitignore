@@ -1,39 +1,30 @@
 # ============================================================================
-# .gitignore - Git ignore rules for Fridge Helper project
+# .gitignore - Fridge Helper Project
 # ============================================================================
 
-# Python
+# Python cache
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
 .Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-pip-wheel-metadata/
-share/python-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-MANIFEST
 
 # Virtual Environments
 venv/
+venv_trash/
 ENV/
 env/
 .venv
 env.bak/
 venv.bak/
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+MANIFEST
+wheels/
+pip-wheel-metadata/
 
 # IDEs
 .vscode/
@@ -41,34 +32,37 @@ venv.bak/
 *.swp
 *.swo
 *~
-.DS_Store
 *.sublime-project
 *.sublime-workspace
 
 # Jupyter
-.ipynb_checkpoints
-*.ipynb_checkpoints
-.ipynb
+.ipynb_checkpoints/
+*.ipynb
 
 # Data and Models
 data/raw/
 data/processed/
+data/uploads/
 models/
 *.pt
 *.pth
 *.ckpt
+*.pkl
+*.h5
 
-# Results and Logs
+# Executables and Installers
+*.exe
+*.msi
+
+# Results, Logs and Reports
 logs/
 results/
 *.log
-*.csv
-*.json
+generation_errors.log
 
-# System
+# Secrets and environment
 .env
 .env.local
-*.pyc
 
 # Temporary files
 *.tmp
@@ -79,24 +73,14 @@ tmp/
 .DS_Store
 Thumbs.db
 
-# IDE specific
-.vscode/settings.json
-.vscode/extensions.json
-
-# Build artifacts
-build/
-dist/
-*.egg-info/
-
 # Test coverage
 .coverage
 htmlcov/
 .pytest_cache/
 
-# Docker
+# Docker local
 .dockerignore
 
-# Virtual environment
+# Python version file
+python-version
 .python-version
-
-# ============================================================================
