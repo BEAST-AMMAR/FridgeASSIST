@@ -416,7 +416,8 @@ This project is licensed under the MIT License - see [LICENSE](LICENSE) file for
 ## 👨‍💻 Author
 
 **Your Name**
-- VTU AI/ML Engineering Student
+- Muhammad Ammar
+- AI/ML Engineering Student, AIT
 - Bengaluru, India
 
 ---
