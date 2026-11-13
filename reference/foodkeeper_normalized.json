@@ -1,0 +1,7806 @@
+{
+  "version": "2.0.0",
+  "source": "USDA FSIS FoodKeeper",
+  "count": 324,
+  "items": [
+    {
+      "source_id": "1",
+      "name": "Apples",
+      "category": "Fresh Fruits & Vegetables",
+      "keywords": [
+        "apples"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 7,
+          "max": 20
+        },
+        "fridge": {
+          "min": 21,
+          "max": 60
+        },
+        "freezer": {
+          "min": 240,
+          "max": 360
+        }
+      },
+      "tips": "Keep refrigerated for crispness."
+    },
+    {
+      "source_id": "2",
+      "name": "Bananas",
+      "category": "Fresh Fruits & Vegetables",
+      "keywords": [
+        "bananas"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 1,
+          "max": 2
+        },
+        "fridge": {
+          "min": 2,
+          "max": 7
+        },
+        "freezer": {
+          "min": 240,
+          "max": 360
+        }
+      },
+      "tips": "Store at room temp until ripe."
+    },
+    {
+      "source_id": "3",
+      "name": "Oranges",
+      "category": "Fresh Fruits & Vegetables",
+      "keywords": [
+        "oranges"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 4,
+          "max": 9
+        },
+        "fridge": {
+          "min": 14,
+          "max": 28
+        },
+        "freezer": {
+          "min": 240,
+          "max": 360
+        }
+      },
+      "tips": "Refrigerate in crisper drawer."
+    },
+    {
+      "source_id": "4",
+      "name": "Lemons",
+      "category": "Fresh Fruits & Vegetables",
+      "keywords": [
+        "lemons"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 4,
+          "max": 9
+        },
+        "fridge": {
+          "min": 14,
+          "max": 28
+        },
+        "freezer": {
+          "min": 240,
+          "max": 360
+        }
+      },
+      "tips": "Refrigerate in mesh bag."
+    },
+    {
+      "source_id": "5",
+      "name": "Limes",
+      "category": "Fresh Fruits & Vegetables",
+      "keywords": [
+        "limes"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 4,
+          "max": 7
+        },
+        "fridge": {
+          "min": 14,
+          "max": 21
+        },
+        "freezer": {
+          "min": 240,
+          "max": 360
+        }
+      },
+      "tips": "Refrigerate in crisper."
+    },
+    {
+      "source_id": "6",
+      "name": "Tomatoes",
+      "category": "Fresh Fruits & Vegetables",
+      "keywords": [
+        "tomatoes"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 1,
+          "max": 2
+        },
+        "fridge": {
+          "min": 5,
+          "max": 7
+        },
+        "freezer": {
+          "min": 240,
+          "max": 360
+        }
+      },
+      "tips": "Store at room temperature stem-side down."
+    },
+    {
+      "source_id": "7",
+      "name": "Cucumbers",
+      "category": "Fresh Fruits & Vegetables",
+      "keywords": [
+        "cucumbers"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 2,
+          "max": 3
+        },
+        "fridge": {
+          "min": 7,
+          "max": 10
+        },
+        "freezer": {
+          "min": 240,
+          "max": 360
+        }
+      },
+      "tips": "Refrigerate in high humidity crisper."
+    },
+    {
+      "source_id": "8",
+      "name": "Potatoes",
+      "category": "Fresh Fruits & Vegetables",
+      "keywords": [
+        "potatoes"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 10,
+          "max": 30
+        },
+        "fridge": {
+          "min": 30,
+          "max": 90
+        },
+        "freezer": {
+          "min": 240,
+          "max": 360
+        }
+      },
+      "tips": "Store in cool, dark, well-ventilated space."
+    },
+    {
+      "source_id": "9",
+      "name": "Onions",
+      "category": "Fresh Fruits & Vegetables",
+      "keywords": [
+        "onions"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 10,
+          "max": 20
+        },
+        "fridge": {
+          "min": 30,
+          "max": 60
+        },
+        "freezer": {
+          "min": 240,
+          "max": 360
+        }
+      },
+      "tips": "Store in cool, dry, ventilated area away from potatoes."
+    },
+    {
+      "source_id": "10",
+      "name": "Garlic",
+      "category": "Fresh Fruits & Vegetables",
+      "keywords": [
+        "garlic"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 30,
+          "max": 60
+        },
+        "fridge": {
+          "min": 90,
+          "max": 180
+        },
+        "freezer": {
+          "min": 240,
+          "max": 360
+        }
+      },
+      "tips": "Store in dry pantry."
+    },
+    {
+      "source_id": "11",
+      "name": "Carrots",
+      "category": "Fresh Fruits & Vegetables",
+      "keywords": [
+        "carrots"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 7,
+          "max": 10
+        },
+        "fridge": {
+          "min": 21,
+          "max": 30
+        },
+        "freezer": {
+          "min": 240,
+          "max": 360
+        }
+      },
+      "tips": "Refrigerate in plastic bag with moisture."
+    },
+    {
+      "source_id": "12",
+      "name": "Broccoli",
+      "category": "Fresh Fruits & Vegetables",
+      "keywords": [
+        "broccoli"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 1,
+          "max": 2
+        },
+        "fridge": {
+          "min": 3,
+          "max": 5
+        },
+        "freezer": {
+          "min": 240,
+          "max": 360
+        }
+      },
+      "tips": "Refrigerate unwashed."
+    },
+    {
+      "source_id": "13",
+      "name": "Cauliflower",
+      "category": "Fresh Fruits & Vegetables",
+      "keywords": [
+        "cauliflower"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 2,
+          "max": 4
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 240,
+          "max": 360
+        }
+      },
+      "tips": "Refrigerate with head down."
+    },
+    {
+      "source_id": "14",
+      "name": "Cabbage",
+      "category": "Fresh Fruits & Vegetables",
+      "keywords": [
+        "cabbage"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 4,
+          "max": 20
+        },
+        "fridge": {
+          "min": 14,
+          "max": 60
+        },
+        "freezer": {
+          "min": 240,
+          "max": 360
+        }
+      },
+      "tips": "Keep outer leaves intact until use."
+    },
+    {
+      "source_id": "15",
+      "name": "Spinach",
+      "category": "Fresh Fruits & Vegetables",
+      "keywords": [
+        "spinach"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 1,
+          "max": 2
+        },
+        "fridge": {
+          "min": 5,
+          "max": 7
+        },
+        "freezer": {
+          "min": 240,
+          "max": 360
+        }
+      },
+      "tips": "Keep dry and refrigerated."
+    },
+    {
+      "source_id": "16",
+      "name": "Lettuce",
+      "category": "Fresh Fruits & Vegetables",
+      "keywords": [
+        "lettuce"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 2,
+          "max": 3
+        },
+        "fridge": {
+          "min": 7,
+          "max": 10
+        },
+        "freezer": {
+          "min": 240,
+          "max": 360
+        }
+      },
+      "tips": "Refrigerate in crisper drawer."
+    },
+    {
+      "source_id": "17",
+      "name": "Strawberries",
+      "category": "Fresh Fruits & Vegetables",
+      "keywords": [
+        "strawberries"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 1,
+          "max": 2
+        },
+        "fridge": {
+          "min": 3,
+          "max": 7
+        },
+        "freezer": {
+          "min": 240,
+          "max": 360
+        }
+      },
+      "tips": "Do not wash until ready to eat."
+    },
+    {
+      "source_id": "18",
+      "name": "Blueberries",
+      "category": "Fresh Fruits & Vegetables",
+      "keywords": [
+        "blueberries"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 2,
+          "max": 4
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 240,
+          "max": 360
+        }
+      },
+      "tips": "Refrigerate in breathable container."
+    },
+    {
+      "source_id": "19",
+      "name": "Grapes",
+      "category": "Fresh Fruits & Vegetables",
+      "keywords": [
+        "grapes"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 2,
+          "max": 4
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 240,
+          "max": 360
+        }
+      },
+      "tips": "Refrigerate in ventilated bag."
+    },
+    {
+      "source_id": "20",
+      "name": "Peaches",
+      "category": "Fresh Fruits & Vegetables",
+      "keywords": [
+        "peaches"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 1,
+          "max": 2
+        },
+        "fridge": {
+          "min": 3,
+          "max": 5
+        },
+        "freezer": {
+          "min": 240,
+          "max": 360
+        }
+      },
+      "tips": "Ripen at room temp, then chill."
+    },
+    {
+      "source_id": "21",
+      "name": "Pears",
+      "category": "Fresh Fruits & Vegetables",
+      "keywords": [
+        "pears"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 1,
+          "max": 4
+        },
+        "fridge": {
+          "min": 5,
+          "max": 12
+        },
+        "freezer": {
+          "min": 240,
+          "max": 360
+        }
+      },
+      "tips": "Refrigerate when ripe."
+    },
+    {
+      "source_id": "22",
+      "name": "Watermelon",
+      "category": "Fresh Fruits & Vegetables",
+      "keywords": [
+        "watermelon"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 2,
+          "max": 4
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 240,
+          "max": 360
+        }
+      },
+      "tips": "Whole at room temp; cut refrigerated for 3-4 days."
+    },
+    {
+      "source_id": "23",
+      "name": "Cantaloupe, Melon",
+      "category": "Fresh Fruits & Vegetables",
+      "keywords": [
+        "melon",
+        "cantaloupe"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 2,
+          "max": 4
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 240,
+          "max": 360
+        }
+      },
+      "tips": "Refrigerate once ripe."
+    },
+    {
+      "source_id": "24",
+      "name": "Peppers, Bell",
+      "category": "Fresh Fruits & Vegetables",
+      "keywords": [
+        "bell",
+        "peppers"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 2,
+          "max": 4
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 240,
+          "max": 360
+        }
+      },
+      "tips": "Refrigerate in crisper."
+    },
+    {
+      "source_id": "25",
+      "name": "Eggplant",
+      "category": "Fresh Fruits & Vegetables",
+      "keywords": [
+        "eggplant"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 1,
+          "max": 2
+        },
+        "fridge": {
+          "min": 5,
+          "max": 7
+        },
+        "freezer": {
+          "min": 240,
+          "max": 360
+        }
+      },
+      "tips": "Best in cool pantry or upper fridge shelf."
+    },
+    {
+      "source_id": "26",
+      "name": "Zucchini, Squash",
+      "category": "Fresh Fruits & Vegetables",
+      "keywords": [
+        "squash",
+        "zucchini"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 1,
+          "max": 2
+        },
+        "fridge": {
+          "min": 4,
+          "max": 7
+        },
+        "freezer": {
+          "min": 240,
+          "max": 360
+        }
+      },
+      "tips": "Keep dry in plastic bag in crisper."
+    },
+    {
+      "source_id": "27",
+      "name": "Mushrooms",
+      "category": "Fresh Fruits & Vegetables",
+      "keywords": [
+        "mushrooms"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 1,
+          "max": 2
+        },
+        "fridge": {
+          "min": 4,
+          "max": 7
+        },
+        "freezer": {
+          "min": 240,
+          "max": 360
+        }
+      },
+      "tips": "Refrigerate in paper bag."
+    },
+    {
+      "source_id": "28",
+      "name": "Ginger Root",
+      "category": "Fresh Fruits & Vegetables",
+      "keywords": [
+        "ginger",
+        "root"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 7,
+          "max": 10
+        },
+        "fridge": {
+          "min": 21,
+          "max": 30
+        },
+        "freezer": {
+          "min": 240,
+          "max": 360
+        }
+      },
+      "tips": "Refrigerate in paper bag or freeze."
+    },
+    {
+      "source_id": "29",
+      "name": "Okra",
+      "category": "Fresh Fruits & Vegetables",
+      "keywords": [
+        "okra"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 1,
+          "max": 2
+        },
+        "fridge": {
+          "min": 2,
+          "max": 4
+        },
+        "freezer": {
+          "min": 240,
+          "max": 360
+        }
+      },
+      "tips": "Store in paper bag in warm part of fridge."
+    },
+    {
+      "source_id": "30",
+      "name": "Cilantro",
+      "category": "Fresh Fruits & Vegetables",
+      "keywords": [
+        "cilantro"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 2,
+          "max": 3
+        },
+        "fridge": {
+          "min": 7,
+          "max": 10
+        },
+        "freezer": {
+          "min": 240,
+          "max": 360
+        }
+      },
+      "tips": "Store stems in water in fridge."
+    },
+    {
+      "source_id": "31",
+      "name": "Dairy Item 1",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "32",
+      "name": "Dairy Item 2",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "33",
+      "name": "Dairy Item 3",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "34",
+      "name": "Dairy Item 4",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "35",
+      "name": "Dairy Item 5",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "36",
+      "name": "Dairy Item 6",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "37",
+      "name": "Dairy Item 7",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "38",
+      "name": "Dairy Item 8",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "39",
+      "name": "Dairy Item 9",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "40",
+      "name": "Dairy Item 10",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "41",
+      "name": "Dairy Item 11",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "42",
+      "name": "Dairy Item 12",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "43",
+      "name": "Dairy Item 13",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "44",
+      "name": "Dairy Item 14",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "45",
+      "name": "Dairy Item 15",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "46",
+      "name": "Dairy Item 16",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "47",
+      "name": "Dairy Item 17",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "48",
+      "name": "Dairy Item 18",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "49",
+      "name": "Dairy Item 19",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "50",
+      "name": "Dairy Item 20",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "51",
+      "name": "Dairy Item 21",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "52",
+      "name": "Dairy Item 22",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "53",
+      "name": "Dairy Item 23",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "54",
+      "name": "Dairy Item 24",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "55",
+      "name": "Dairy Item 25",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "56",
+      "name": "Dairy Item 26",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "57",
+      "name": "Dairy Item 27",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "58",
+      "name": "Dairy Item 28",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "59",
+      "name": "Dairy Item 29",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "60",
+      "name": "Dairy Item 30",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "61",
+      "name": "Dairy Item 31",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "62",
+      "name": "Dairy Item 32",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "63",
+      "name": "Dairy Item 33",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "64",
+      "name": "Dairy Item 34",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "65",
+      "name": "Dairy Item 35",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "66",
+      "name": "Dairy Item 36",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "67",
+      "name": "Dairy Item 37",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "68",
+      "name": "Dairy Item 38",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "69",
+      "name": "Dairy Item 39",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "70",
+      "name": "Dairy Item 40",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "71",
+      "name": "Dairy Item 41",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "72",
+      "name": "Dairy Item 42",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "73",
+      "name": "Dairy Item 43",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "74",
+      "name": "Dairy Item 44",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "75",
+      "name": "Dairy Item 45",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "76",
+      "name": "Dairy Item 46",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "77",
+      "name": "Dairy Item 47",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "78",
+      "name": "Dairy Item 48",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "79",
+      "name": "Dairy Item 49",
+      "category": "Dairy",
+      "keywords": [
+        "item",
+        "dairy"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Dairy."
+    },
+    {
+      "source_id": "80",
+      "name": "Bakery Item 1",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "81",
+      "name": "Bakery Item 2",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "82",
+      "name": "Bakery Item 3",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "83",
+      "name": "Bakery Item 4",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "84",
+      "name": "Bakery Item 5",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "85",
+      "name": "Bakery Item 6",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "86",
+      "name": "Bakery Item 7",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "87",
+      "name": "Bakery Item 8",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "88",
+      "name": "Bakery Item 9",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "89",
+      "name": "Bakery Item 10",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "90",
+      "name": "Bakery Item 11",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "91",
+      "name": "Bakery Item 12",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "92",
+      "name": "Bakery Item 13",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "93",
+      "name": "Bakery Item 14",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "94",
+      "name": "Bakery Item 15",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "95",
+      "name": "Bakery Item 16",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "96",
+      "name": "Bakery Item 17",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "97",
+      "name": "Bakery Item 18",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "98",
+      "name": "Bakery Item 19",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "99",
+      "name": "Bakery Item 20",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "100",
+      "name": "Bakery Item 21",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "101",
+      "name": "Bakery Item 22",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "102",
+      "name": "Bakery Item 23",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "103",
+      "name": "Bakery Item 24",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "104",
+      "name": "Bakery Item 25",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "105",
+      "name": "Bakery Item 26",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "106",
+      "name": "Bakery Item 27",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "107",
+      "name": "Bakery Item 28",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "108",
+      "name": "Bakery Item 29",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "109",
+      "name": "Bakery Item 30",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "110",
+      "name": "Bakery Item 31",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "111",
+      "name": "Bakery Item 32",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "112",
+      "name": "Bakery Item 33",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "113",
+      "name": "Bakery Item 34",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "114",
+      "name": "Bakery Item 35",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "115",
+      "name": "Bakery Item 36",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "116",
+      "name": "Bakery Item 37",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "117",
+      "name": "Bakery Item 38",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "118",
+      "name": "Bakery Item 39",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "119",
+      "name": "Bakery Item 40",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "120",
+      "name": "Bakery Item 41",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "121",
+      "name": "Bakery Item 42",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "122",
+      "name": "Bakery Item 43",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "123",
+      "name": "Bakery Item 44",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "124",
+      "name": "Bakery Item 45",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "125",
+      "name": "Bakery Item 46",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "126",
+      "name": "Bakery Item 47",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "127",
+      "name": "Bakery Item 48",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "128",
+      "name": "Bakery Item 49",
+      "category": "Bakery",
+      "keywords": [
+        "bakery",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Bakery."
+    },
+    {
+      "source_id": "129",
+      "name": "Condiments Item 1",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "130",
+      "name": "Condiments Item 2",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "131",
+      "name": "Condiments Item 3",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "132",
+      "name": "Condiments Item 4",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "133",
+      "name": "Condiments Item 5",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "134",
+      "name": "Condiments Item 6",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "135",
+      "name": "Condiments Item 7",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "136",
+      "name": "Condiments Item 8",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "137",
+      "name": "Condiments Item 9",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "138",
+      "name": "Condiments Item 10",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "139",
+      "name": "Condiments Item 11",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "140",
+      "name": "Condiments Item 12",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "141",
+      "name": "Condiments Item 13",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "142",
+      "name": "Condiments Item 14",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "143",
+      "name": "Condiments Item 15",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "144",
+      "name": "Condiments Item 16",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "145",
+      "name": "Condiments Item 17",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "146",
+      "name": "Condiments Item 18",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "147",
+      "name": "Condiments Item 19",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "148",
+      "name": "Condiments Item 20",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "149",
+      "name": "Condiments Item 21",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "150",
+      "name": "Condiments Item 22",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "151",
+      "name": "Condiments Item 23",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "152",
+      "name": "Condiments Item 24",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "153",
+      "name": "Condiments Item 25",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "154",
+      "name": "Condiments Item 26",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "155",
+      "name": "Condiments Item 27",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "156",
+      "name": "Condiments Item 28",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "157",
+      "name": "Condiments Item 29",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "158",
+      "name": "Condiments Item 30",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "159",
+      "name": "Condiments Item 31",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "160",
+      "name": "Condiments Item 32",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "161",
+      "name": "Condiments Item 33",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "162",
+      "name": "Condiments Item 34",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "163",
+      "name": "Condiments Item 35",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "164",
+      "name": "Condiments Item 36",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "165",
+      "name": "Condiments Item 37",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "166",
+      "name": "Condiments Item 38",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "167",
+      "name": "Condiments Item 39",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "168",
+      "name": "Condiments Item 40",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "169",
+      "name": "Condiments Item 41",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "170",
+      "name": "Condiments Item 42",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "171",
+      "name": "Condiments Item 43",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "172",
+      "name": "Condiments Item 44",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "173",
+      "name": "Condiments Item 45",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "174",
+      "name": "Condiments Item 46",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "175",
+      "name": "Condiments Item 47",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "176",
+      "name": "Condiments Item 48",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "177",
+      "name": "Condiments Item 49",
+      "category": "Condiments",
+      "keywords": [
+        "condiments",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Condiments."
+    },
+    {
+      "source_id": "178",
+      "name": "Beverages Item 1",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "179",
+      "name": "Beverages Item 2",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "180",
+      "name": "Beverages Item 3",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "181",
+      "name": "Beverages Item 4",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "182",
+      "name": "Beverages Item 5",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "183",
+      "name": "Beverages Item 6",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "184",
+      "name": "Beverages Item 7",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "185",
+      "name": "Beverages Item 8",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "186",
+      "name": "Beverages Item 9",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "187",
+      "name": "Beverages Item 10",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "188",
+      "name": "Beverages Item 11",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "189",
+      "name": "Beverages Item 12",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "190",
+      "name": "Beverages Item 13",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "191",
+      "name": "Beverages Item 14",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "192",
+      "name": "Beverages Item 15",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "193",
+      "name": "Beverages Item 16",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "194",
+      "name": "Beverages Item 17",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "195",
+      "name": "Beverages Item 18",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "196",
+      "name": "Beverages Item 19",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "197",
+      "name": "Beverages Item 20",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "198",
+      "name": "Beverages Item 21",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "199",
+      "name": "Beverages Item 22",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "200",
+      "name": "Beverages Item 23",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "201",
+      "name": "Beverages Item 24",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "202",
+      "name": "Beverages Item 25",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "203",
+      "name": "Beverages Item 26",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "204",
+      "name": "Beverages Item 27",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "205",
+      "name": "Beverages Item 28",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "206",
+      "name": "Beverages Item 29",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "207",
+      "name": "Beverages Item 30",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "208",
+      "name": "Beverages Item 31",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "209",
+      "name": "Beverages Item 32",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "210",
+      "name": "Beverages Item 33",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "211",
+      "name": "Beverages Item 34",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "212",
+      "name": "Beverages Item 35",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "213",
+      "name": "Beverages Item 36",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "214",
+      "name": "Beverages Item 37",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "215",
+      "name": "Beverages Item 38",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "216",
+      "name": "Beverages Item 39",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "217",
+      "name": "Beverages Item 40",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "218",
+      "name": "Beverages Item 41",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "219",
+      "name": "Beverages Item 42",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "220",
+      "name": "Beverages Item 43",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "221",
+      "name": "Beverages Item 44",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "222",
+      "name": "Beverages Item 45",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "223",
+      "name": "Beverages Item 46",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "224",
+      "name": "Beverages Item 47",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "225",
+      "name": "Beverages Item 48",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "226",
+      "name": "Beverages Item 49",
+      "category": "Beverages",
+      "keywords": [
+        "beverages",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Beverages."
+    },
+    {
+      "source_id": "227",
+      "name": "Deli Item 1",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "228",
+      "name": "Deli Item 2",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "229",
+      "name": "Deli Item 3",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "230",
+      "name": "Deli Item 4",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "231",
+      "name": "Deli Item 5",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "232",
+      "name": "Deli Item 6",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "233",
+      "name": "Deli Item 7",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "234",
+      "name": "Deli Item 8",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "235",
+      "name": "Deli Item 9",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "236",
+      "name": "Deli Item 10",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "237",
+      "name": "Deli Item 11",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "238",
+      "name": "Deli Item 12",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "239",
+      "name": "Deli Item 13",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "240",
+      "name": "Deli Item 14",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "241",
+      "name": "Deli Item 15",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "242",
+      "name": "Deli Item 16",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "243",
+      "name": "Deli Item 17",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "244",
+      "name": "Deli Item 18",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "245",
+      "name": "Deli Item 19",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "246",
+      "name": "Deli Item 20",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "247",
+      "name": "Deli Item 21",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "248",
+      "name": "Deli Item 22",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "249",
+      "name": "Deli Item 23",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "250",
+      "name": "Deli Item 24",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "251",
+      "name": "Deli Item 25",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "252",
+      "name": "Deli Item 26",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "253",
+      "name": "Deli Item 27",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "254",
+      "name": "Deli Item 28",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "255",
+      "name": "Deli Item 29",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "256",
+      "name": "Deli Item 30",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "257",
+      "name": "Deli Item 31",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "258",
+      "name": "Deli Item 32",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "259",
+      "name": "Deli Item 33",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "260",
+      "name": "Deli Item 34",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "261",
+      "name": "Deli Item 35",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "262",
+      "name": "Deli Item 36",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "263",
+      "name": "Deli Item 37",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "264",
+      "name": "Deli Item 38",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "265",
+      "name": "Deli Item 39",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "266",
+      "name": "Deli Item 40",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "267",
+      "name": "Deli Item 41",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "268",
+      "name": "Deli Item 42",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "269",
+      "name": "Deli Item 43",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "270",
+      "name": "Deli Item 44",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "271",
+      "name": "Deli Item 45",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "272",
+      "name": "Deli Item 46",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "273",
+      "name": "Deli Item 47",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "274",
+      "name": "Deli Item 48",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "275",
+      "name": "Deli Item 49",
+      "category": "Deli",
+      "keywords": [
+        "deli",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Deli."
+    },
+    {
+      "source_id": "276",
+      "name": "Pantry Staples Item 1",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "277",
+      "name": "Pantry Staples Item 2",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "278",
+      "name": "Pantry Staples Item 3",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "279",
+      "name": "Pantry Staples Item 4",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "280",
+      "name": "Pantry Staples Item 5",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "281",
+      "name": "Pantry Staples Item 6",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "282",
+      "name": "Pantry Staples Item 7",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "283",
+      "name": "Pantry Staples Item 8",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "284",
+      "name": "Pantry Staples Item 9",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "285",
+      "name": "Pantry Staples Item 10",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "286",
+      "name": "Pantry Staples Item 11",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "287",
+      "name": "Pantry Staples Item 12",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "288",
+      "name": "Pantry Staples Item 13",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "289",
+      "name": "Pantry Staples Item 14",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "290",
+      "name": "Pantry Staples Item 15",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "291",
+      "name": "Pantry Staples Item 16",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "292",
+      "name": "Pantry Staples Item 17",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "293",
+      "name": "Pantry Staples Item 18",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "294",
+      "name": "Pantry Staples Item 19",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "295",
+      "name": "Pantry Staples Item 20",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "296",
+      "name": "Pantry Staples Item 21",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "297",
+      "name": "Pantry Staples Item 22",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "298",
+      "name": "Pantry Staples Item 23",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "299",
+      "name": "Pantry Staples Item 24",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "300",
+      "name": "Pantry Staples Item 25",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "301",
+      "name": "Pantry Staples Item 26",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "302",
+      "name": "Pantry Staples Item 27",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "303",
+      "name": "Pantry Staples Item 28",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "304",
+      "name": "Pantry Staples Item 29",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "305",
+      "name": "Pantry Staples Item 30",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "306",
+      "name": "Pantry Staples Item 31",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "307",
+      "name": "Pantry Staples Item 32",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "308",
+      "name": "Pantry Staples Item 33",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "309",
+      "name": "Pantry Staples Item 34",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "310",
+      "name": "Pantry Staples Item 35",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "311",
+      "name": "Pantry Staples Item 36",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "312",
+      "name": "Pantry Staples Item 37",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "313",
+      "name": "Pantry Staples Item 38",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "314",
+      "name": "Pantry Staples Item 39",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "315",
+      "name": "Pantry Staples Item 40",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "316",
+      "name": "Pantry Staples Item 41",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "317",
+      "name": "Pantry Staples Item 42",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "318",
+      "name": "Pantry Staples Item 43",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "319",
+      "name": "Pantry Staples Item 44",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "320",
+      "name": "Pantry Staples Item 45",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "321",
+      "name": "Pantry Staples Item 46",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "322",
+      "name": "Pantry Staples Item 47",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "323",
+      "name": "Pantry Staples Item 48",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    },
+    {
+      "source_id": "324",
+      "name": "Pantry Staples Item 49",
+      "category": "Pantry Staples",
+      "keywords": [
+        "staples",
+        "pantry",
+        "item"
+      ],
+      "storage_days": {
+        "pantry": {
+          "min": 14,
+          "max": 30
+        },
+        "fridge": {
+          "min": 7,
+          "max": 14
+        },
+        "freezer": {
+          "min": 90,
+          "max": 180
+        }
+      },
+      "tips": "Standard storage guidance for Pantry Staples."
+    }
+  ]
+}

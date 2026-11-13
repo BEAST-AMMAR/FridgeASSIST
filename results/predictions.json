@@ -1,0 +1,38 @@
+[
+    {
+        "detected_object": "Apple",
+        "produce_confidence": 0.6963,
+        "top5_candidates": [
+            {
+                "class": "Apple",
+                "confidence": 0.6963
+            },
+            {
+                "class": "Tomato",
+                "confidence": 0.0777
+            },
+            {
+                "class": "Cucumber",
+                "confidence": 0.0563
+            },
+            {
+                "class": "Corn",
+                "confidence": 0.0487
+            },
+            {
+                "class": "Raddish",
+                "confidence": 0.0428
+            }
+        ],
+        "prediction": "Rotten",
+        "confidence": 0.9908854365348816,
+        "prob_fresh": 0.009114549495279789,
+        "probabilities": {
+            "Fresh": 0.009114549495279789,
+            "Rotten": 0.9908854365348816
+        },
+        "rotten_percent": 99.1,
+        "recommendation": "[SPOILED] Visually spoiled (confidence >95%). Discard if spoiled.",
+        "image_path": "datasets/test/Apple/image_1.jpg"
+    }
+]

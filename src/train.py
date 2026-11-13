@@ -12,11 +12,12 @@ import json
 from tqdm import tqdm
 from datetime import datetime
 import argparse
+import numpy as np
 
 # Import project modules
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from src.models.cnn_model import create_model
-from src.dataset.dataloader import create_dataloaders
+from src.dataset.dataloader import create_dataloaders, create_manifest_dataloaders
 from src.utils import (
     setup_logger, set_seed, get_device, count_parameters,
     save_model, load_model, save_config, calculate_metrics
@@ -40,10 +41,11 @@ DEFAULT_CONFIG = {
     'logs_dir': './logs',
     'results_dir': './results',
     'checkpoint_interval': 5,
+    'spoilage_weight': 2.0,  # Penalize false negatives on spoiled produce (label 1)
     'seed': 42,
-    'device': 'cpu',
+    'device': 'cuda' if torch.cuda.is_available() else 'cpu',
     'num_workers': 0,
-    'pin_memory': False,
+    'pin_memory': True if torch.cuda.is_available() else False,
 }
 
 # ============================================================================
@@ -97,8 +99,12 @@ class FreshnessTrainer:
         self.logger.info(f"Total parameters: {params['total']:,}")
         self.logger.info(f"Trainable parameters: {params['trainable']:,}")
         
-        # Loss function and optimizer
-        self.criterion = nn.CrossEntropyLoss()
+        # Loss function with spoilage recall priority (FA-11)
+        spoilage_weight = float(config.get('spoilage_weight', 2.0))
+        class_weights = torch.tensor([1.0, spoilage_weight], dtype=torch.float32).to(self.device)
+        self.criterion = nn.CrossEntropyLoss(weight=class_weights)
+        self.logger.info(f"Loss function: CrossEntropyLoss with weights [1.0, {spoilage_weight}]")
+
         self.optimizer = optim.Adam(
             self.model.parameters(),
             lr=config['learning_rate'],
@@ -110,8 +116,7 @@ class FreshnessTrainer:
             self.optimizer,
             mode='max',
             factor=0.5,
-            patience=3,
-            verbose=True
+            patience=3
         )
         
         # Training history
@@ -120,6 +125,7 @@ class FreshnessTrainer:
             'train_acc': [],
             'val_loss': [],
             'val_acc': [],
+            'val_recall_spoiled': [],
             'learning_rate': []
         }
         
@@ -213,12 +219,22 @@ class FreshnessTrainer:
                 
                 progress_bar.update(1)
         
-        avg_loss = total_loss / len(val_loader)
-        accuracy = 100 * correct / total
+        avg_loss = total_loss / len(val_loader) if len(val_loader) > 0 else 0.0
+        accuracy = 100 * correct / total if total > 0 else 0.0
         
+        # Calculate recall for spoiled class (class 1)
+        preds_arr = np.array(all_predictions)
+        targets_arr = np.array(all_targets)
+        spoiled_mask = (targets_arr == 1)
+        if spoiled_mask.sum() > 0:
+            recall_spoiled = float((preds_arr[spoiled_mask] == 1).sum() / spoiled_mask.sum())
+        else:
+            recall_spoiled = 1.0
+
         return {
             'loss': avg_loss,
             'accuracy': accuracy,
+            'recall_spoiled': recall_spoiled,
             'predictions': all_predictions,
             'targets': all_targets
         }
@@ -252,13 +268,15 @@ class FreshnessTrainer:
             val_metrics = self.validate_epoch(val_loader)
             self.history['val_loss'].append(val_metrics['loss'])
             self.history['val_acc'].append(val_metrics['accuracy'])
+            self.history['val_recall_spoiled'].append(val_metrics['recall_spoiled'])
             
             # Log metrics
             self.logger.info(
                 f"Train Loss: {train_metrics['loss']:.4f} | "
                 f"Train Acc: {train_metrics['accuracy']:.2f}% | "
                 f"Val Loss: {val_metrics['loss']:.4f} | "
-                f"Val Acc: {val_metrics['accuracy']:.2f}%"
+                f"Val Acc: {val_metrics['accuracy']:.2f}% | "
+                f"Val Spoiled Recall: {val_metrics['recall_spoiled']:.4f}"
             )
             
             # Learning rate scheduling
@@ -299,7 +317,7 @@ class FreshnessTrainer:
                         'val_acc': val_metrics['accuracy']
                     }
                 )
-                self.logger.info(f"✓ Best model saved with validation accuracy: {self.best_val_acc:.2f}%")
+                self.logger.info(f"[OK] Best model saved with validation accuracy: {self.best_val_acc:.2f}%")
             else:
                 self.patience_counter += 1
                 if self.patience_counter >= self.config['patience']:
@@ -341,7 +359,11 @@ def main():
     parser.add_argument('--lr', type=float, default=0.001, help='Learning rate')
     parser.add_argument('--data-dir', type=str, default='./data/processed',
                        help='Data directory')
-    parser.add_argument('--device', type=str, default='cpu',
+    parser.add_argument('--train-manifest', type=str, default=None,
+                       help='Path to training manifest CSV (e.g. data/manifests/d1_train_manifest.csv)')
+    parser.add_argument('--val-manifest', type=str, default=None,
+                       help='Path to validation manifest CSV (e.g. data/manifests/d1_val_manifest.csv)')
+    parser.add_argument('--device', type=str, default='cuda' if torch.cuda.is_available() else 'cpu',
                        choices=['cpu', 'cuda'],
                        help='Device to use')
     
@@ -354,6 +376,8 @@ def main():
     config['batch_size'] = args.batch_size
     config['learning_rate'] = args.lr
     config['data_dir'] = args.data_dir
+    config['train_manifest'] = args.train_manifest
+    config['val_manifest'] = args.val_manifest
     config['device'] = args.device
     
     # Setup logger
@@ -368,25 +392,50 @@ def main():
     trainer = FreshnessTrainer(config, logger)
     
     # Create dataloaders
-    logger.info(f"Loading data from: {config['data_dir']}")
-    try:
-        train_loader, val_loader = create_dataloaders(
-            data_dir=config['data_dir'],
-            batch_size=config['batch_size'],
-            image_size=config['image_size'],
-            num_workers=config['num_workers'],
-            pin_memory=config['pin_memory'],
-            class_names=['fresh', 'rotten']
-        )
-    except Exception as e:
-        logger.error(f"Error loading data: {e}")
-        logger.info("\nPlease ensure data is structured as:")
-        logger.info("  data/processed/")
-        logger.info("  ├── fresh/")
-        logger.info("  │   └── [image files]")
-        logger.info("  └── rotten/")
-        logger.info("      └── [image files]")
-        sys.exit(1)
+    train_manifest = args.train_manifest
+    val_manifest = args.val_manifest
+
+    # Use manifests if specified or if default D1 manifests exist
+    default_train_m = Path('data/manifests/d1_train_manifest.csv')
+    default_val_m = Path('data/manifests/d1_val_manifest.csv')
+    if not train_manifest and default_train_m.exists() and default_val_m.exists():
+        train_manifest = str(default_train_m)
+        val_manifest = str(default_val_m)
+
+    if train_manifest and val_manifest:
+        logger.info(f"Loading data from manifests:\n  Train: {train_manifest}\n  Val:   {val_manifest}")
+        try:
+            train_loader, val_loader = create_manifest_dataloaders(
+                train_manifest=train_manifest,
+                val_manifest=val_manifest,
+                batch_size=config['batch_size'],
+                image_size=config['image_size'],
+                num_workers=config['num_workers'],
+                pin_memory=config['pin_memory']
+            )
+        except Exception as e:
+            logger.error(f"Error loading manifest data: {e}")
+            sys.exit(1)
+    else:
+        logger.info(f"Loading data from directory: {config['data_dir']}")
+        try:
+            train_loader, val_loader = create_dataloaders(
+                data_dir=config['data_dir'],
+                batch_size=config['batch_size'],
+                image_size=config['image_size'],
+                num_workers=config['num_workers'],
+                pin_memory=config['pin_memory'],
+                class_names=['fresh', 'rotten']
+            )
+        except Exception as e:
+            logger.error(f"Error loading data: {e}")
+            logger.info("\nPlease ensure data is structured as:")
+            logger.info("  data/processed/")
+            logger.info("  ├── fresh/")
+            logger.info("  │   └── [image files]")
+            logger.info("  └── rotten/")
+            logger.info("      └── [image files]")
+            sys.exit(1)
     
     # Train model
     trainer.train(train_loader, val_loader)

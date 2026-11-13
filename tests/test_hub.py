@@ -13,7 +13,7 @@ mock_predictor = MagicMock()
 mock_predictor.predict_single.return_value = {
     'prediction': 'Fresh',
     'confidence': 0.95,
-    'recommendation': 'Safe to eat'
+    'recommendation': 'Visually fresh (high confidence)'
 }
 
 from src.main import app
@@ -27,7 +27,7 @@ client = TestClient(app)
 def test_read_main():
     response = client.get("/")
     assert response.status_code == 200
-    assert "Smart Fridge Hub" in response.text
+    assert "FridgeASSIST" in response.text
 
 def test_inventory_add_and_list():
     # Helper to clean up

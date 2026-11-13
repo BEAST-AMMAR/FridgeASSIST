@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>FridgeGuard Pro</title>
+    <title>FridgeASSIST</title>
     <link rel="stylesheet" href="/static/style.css">
     <!-- Modern Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,10 +23,21 @@
     <header class="app-header glass-panel">
         <div class="logo">
             <i class="fas fa-snowflake logo-icon"></i> 
-            <span class="logo-text">FridgeGuard</span>
+            <span class="logo-text">FridgeASSIST</span>
         </div>
-        <div class="status-badge" id="system-status">
-            <div class="pulse-dot"></div> Online
+        <div class="header-actions">
+            <button id="btn-household" class="household-pill" onclick="openHouseholdModal()" title="Switch or Manage Kitchen">
+                <i class="fas fa-home"></i> 
+                <span id="current-hh-name">Demo Household</span>
+                <i class="fas fa-chevron-down" style="font-size: 0.65rem;"></i>
+            </button>
+            <button class="btn-icon" onclick="openAlertsModal()" title="Alert Center">
+                <i class="fas fa-bell"></i>
+                <span id="unread-alert-badge" class="badge-count" style="display:none">0</span>
+            </button>
+            <button id="btn-user-profile" class="btn-icon" onclick="openAuthModal()" title="User Profile / Sign In">
+                <i class="fas fa-user-circle"></i>
+            </button>
         </div>
     </header>
 
@@ -34,29 +45,59 @@
 
     <!-- MAIN DASHBOARD TAB -->
     <main class="container fade-in" id="tab-dashboard">
+        <!-- Watchdog & Hardware Banner -->
+        <div class="watchdog-banner glass-panel">
+            <div class="watchdog-info">
+                <div class="pulse-dot"></div>
+                <span><strong>CAM-01:</strong> Hardware Auto-Monitoring Active</span>
+            </div>
+            <button class="btn-sync" onclick="triggerWatchdogSync()">
+                <i class="fas fa-sync-alt"></i> Run Watchdog
+            </button>
+        </div>
+
         <!-- Live Feed Simulation -->
         <div class="card premium-card">
             <div class="card-header">
-                <h3><i class="fas fa-video icon-accent"></i> Live Monitor</h3>
-                <span class="cam-badge">CAM-01</span>
+                <h3><i class="fas fa-video icon-accent"></i> Fridge Live Monitor</h3>
+                <span class="cam-badge"><i class="fas fa-circle blink" style="color: #00f260; font-size: 0.6rem;"></i> CAM-01 AUTO</span>
             </div>
             <div class="live-monitor">
                 <img id="live-feed-img"
                     src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMjAwIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMDcwZTFlIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZpbGw9IiMzYjgyZjYiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iYm9sZCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U0lHTkFMIEFDSVRWRTwvdGV4dD48L3N2Zz4="
                     alt="Live Feed">
                 <div class="live-overlay">
-                    <div class="blink"></div> <span>LIVE STREAM</span>
+                    <div class="blink"></div> <span>AUTO-MONITOR STREAM</span>
                 </div>
             </div>
         </div>
 
-        <!-- Quick Stats -->
-        <div class="stats-grid">
+        <!-- Needs Review Section (Dynamically populated when hardware detects ambiguous items) -->
+        <div id="needs-review-section" class="needs-review-card" style="display: none;">
+            <div class="needs-review-header">
+                <h3><i class="fas fa-question-circle" style="color: #f59e0b;"></i> Needs Your Confirmation</h3>
+                <span class="review-badge">Camera Detection</span>
+            </div>
+            <p style="font-size: 0.85rem; color: #cbd5e1;" id="needs-review-desc">
+                The fridge camera detected items on your shelf with low confidence. Tap a suggested match or confirm:
+            </p>
+            <div id="needs-review-container"></div>
+        </div>
+
+        <!-- Quick Stats Grid -->
+        <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));">
             <div class="stat-box glass-panel stat-fresh">
                 <i class="fas fa-leaf stat-icon"></i>
                 <div class="stat-content">
                     <div class="stat-number" id="count-fresh">0</div>
                     <div class="stat-label">Fresh Items</div>
+                </div>
+            </div>
+            <div class="stat-box glass-panel" style="border-color: rgba(245, 158, 11, 0.4);">
+                <i class="fas fa-clock stat-icon" style="color: #fbbf24;"></i>
+                <div class="stat-content">
+                    <div class="stat-number" id="count-expiring" style="color: #fbbf24;">0</div>
+                    <div class="stat-label">Use Soon (≤2d)</div>
                 </div>
             </div>
             <div class="stat-box glass-panel stat-rotten">
@@ -66,12 +107,20 @@
                     <div class="stat-label">Action Needed</div>
                 </div>
             </div>
+            <div class="stat-box glass-panel" style="border-color: rgba(79, 172, 254, 0.4);">
+                <i class="fas fa-cubes stat-icon" style="color: #4facfe;"></i>
+                <div class="stat-content">
+                    <div class="stat-number" id="count-total" style="color: #4facfe;">0</div>
+                    <div class="stat-label">Total Tracked</div>
+                </div>
+            </div>
         </div>
 
         <!-- Recent Alerts -->
         <div class="card premium-card alerts-section">
             <div class="card-header">
-                <h3><i class="fas fa-bell icon-accent"></i> Recent Alerts</h3>
+                <h3><i class="fas fa-bell icon-accent"></i> Recent Watchdog Alerts</h3>
+                <button class="btn btn-outline" style="padding: 4px 10px; font-size: 0.75rem;" onclick="openAlertsModal()">View All</button>
             </div>
             <ul class="inventory-list" id="alerts-list">
                 <li class="inventory-item empty-state">No alerts yet. Everything looks good!</li>
@@ -83,17 +132,26 @@
     <main class="container fade-in" id="tab-inventory" style="display: none;">
         <div class="card premium-card">
             <div class="card-header">
-                <h3><i class="fas fa-box-open icon-accent"></i> My Fridge</h3>
-                <span class="inventory-badge">Inventory</span>
+                <h3><i class="fas fa-box-open icon-accent"></i> Fridge Inventory</h3>
+                <span class="inventory-badge" id="inv-count-badge">0 Items</span>
             </div>
+
+            <!-- Location Filter Pills -->
+            <div class="filter-bar">
+                <button class="filter-chip active" id="chip-loc-all" onclick="setInventoryLocationFilter('all')">All Locations</button>
+                <button class="filter-chip" id="chip-loc-fridge" onclick="setInventoryLocationFilter('fridge')"><i class="fas fa-snowflake"></i> Fridge</button>
+                <button class="filter-chip" id="chip-loc-pantry" onclick="setInventoryLocationFilter('pantry')"><i class="fas fa-archive"></i> Pantry</button>
+                <button class="filter-chip" id="chip-loc-freezer" onclick="setInventoryLocationFilter('freezer')"><i class="fas fa-icicles"></i> Freezer</button>
+            </div>
+
             <ul class="inventory-list" id="inventory-list">
                 <!-- Items injected here -->
             </ul>
         </div>
     </main>
 
-    <!-- FLOATING ACTION BUTTON -->
-    <button class="fab" onclick="openScanModal()">
+    <!-- FLOATING ACTION BUTTON (Manual Phone Camera Scan) -->
+    <button class="fab" onclick="openScanModal()" title="Scan Item with Phone Camera">
         <div class="fab-inner">
             <i class="fas fa-camera"></i>
         </div>
@@ -101,45 +159,293 @@
 
     <!-- SCAN MODAL -->
     <div class="modal" id="scan-modal">
-        <div class="modal-content glass-panel">
+        <div class="modal-content glass-panel" style="max-width: 480px;">
             <div class="modal-header">
-                <h3>Scan New Item</h3>
+                <h3 id="scan-modal-title">Scan & Ingest Items</h3>
                 <button class="btn-close" onclick="closeScanModal()"><i class="fas fa-times"></i></button>
             </div>
-            <p class="modal-subtitle">AI-powered freshness detection</p>
+            
+            <!-- Scan Mode Switcher -->
+            <div class="scan-tabs">
+                <button type="button" class="scan-tab active" id="scan-tab-produce" onclick="switchScanMode('produce')">
+                    <i class="fas fa-apple-alt"></i> Single Produce
+                </button>
+                <button type="button" class="scan-tab" id="scan-tab-shelf" onclick="switchScanMode('shelf')">
+                    <i class="fas fa-layer-group"></i> Shelf Multi-Scan
+                </button>
+                <button type="button" class="scan-tab" id="scan-tab-package" onclick="switchScanMode('package')">
+                    <i class="fas fa-barcode"></i> Packaged Goods
+                </button>
+            </div>
 
-            <!-- Hidden File Input -->
-            <input type="file" id="file-input" accept="image/*" style="display:none" onchange="handleFileSelect(this)">
+            <!-- SECTION 1 & 2: Produce & Shelf Multi-Scan -->
+            <div id="section-produce-shelf">
+                <p class="modal-subtitle" id="produce-shelf-desc">AI-powered produce & freshness detection</p>
 
-            <div class="preview-area" onclick="document.getElementById('file-input').click()">
-                <img id="preview-img" style="display:none">
-                <div id="upload-placeholder">
-                    <div class="upload-icon-wrapper">
-                        <i class="fas fa-cloud-upload-alt"></i>
+                <!-- Hidden File Input for Produce / Shelf -->
+                <input type="file" id="file-input" accept="image/*" style="display:none" onchange="handleFileSelect(this)">
+
+                <div class="preview-area" id="preview-area-el" onclick="document.getElementById('file-input').click()">
+                    <img id="preview-img" style="display:none">
+                    <div id="upload-placeholder">
+                        <div class="upload-icon-wrapper">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <p id="upload-placeholder-text">Tap to Upload or Snap Photo</p>
                     </div>
-                    <p>Tap to Upload Photo</p>
+                </div>
+
+                <!-- Single Produce Proposal Review (Step 2) -->
+                <div id="analysis-result" class="analysis-box" style="display:none;">
+                    <div class="proposal-badges">
+                        <span class="status-indicator" id="pred-badge">LOOKS FRESH</span>
+                        <span class="confidence-badge" id="conf-badge">SURE</span>
+                    </div>
+                    
+                    <div class="proposal-form" style="margin-top: 15px; text-align: left;">
+                        <div class="form-group" style="margin-bottom: 10px;">
+                            <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Item Name</label>
+                            <input type="text" id="prop-name" class="form-input" style="width: 100%; padding: 8px 12px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: white;">
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                            <div>
+                                <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Location</label>
+                                <select id="prop-location" style="width: 100%; padding: 8px; background: #1e293b; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: white;">
+                                    <option value="fridge">Fridge</option>
+                                    <option value="pantry">Pantry</option>
+                                    <option value="freezer">Freezer</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Quantity</label>
+                                <input type="number" id="prop-qty" value="1" min="0.5" step="0.5" style="width: 100%; padding: 8px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: white;">
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: 10px;">
+                            <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Estimated Expiry Date (FoodKeeper)</label>
+                            <input type="date" id="prop-expiry" style="width: 100%; padding: 8px 12px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: white;">
+                        </div>
+
+                        <p id="pred-rec" style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px;"></p>
+                        <p style="font-size: 0.75rem; color: #94a3b8; font-style: italic; margin-top: 5px;">
+                            <i class="fas fa-shield-alt"></i> Visual indicator only. Always inspect before use.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Multi-Item Shelf Proposal Review -->
+                <div id="shelf-analysis-result" style="display:none; text-align: left;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <span style="font-weight: 700; font-size: 0.9rem; color: var(--accent);" id="shelf-count-text">Detected Items</span>
+                        <span style="font-size: 0.75rem; color: var(--text-muted);">Uncheck any you don't wish to add</span>
+                    </div>
+                    <div class="shelf-items-container" id="shelf-items-list">
+                        <!-- Detected crop cards injected dynamically -->
+                    </div>
+                </div>
+
+                <div class="modal-actions" style="margin-top: 16px;">
+                    <button class="btn btn-outline" onclick="closeScanModal()">Cancel</button>
+                    <button class="btn btn-primary" id="btn-analyze"
+                        onclick="document.getElementById('file-input').click()">
+                        <span>Select Photo</span>
+                    </button>
+                    <button class="btn btn-success" id="btn-save" style="display:none" onclick="confirmScanProposal()">
+                        <span>Confirm & Add</span> <i class="fas fa-check"></i>
+                    </button>
                 </div>
             </div>
 
-            <!-- Analysis Result -->
-            <div id="analysis-result" class="analysis-box" style="display:none;">
-                <div class="status-indicator" id="pred-badge">FRESH</div>
-                <div class="confidence-bar">
-                    <div class="confidence-fill" id="pred-conf-bar" style="width: 0%"></div>
+            <!-- SECTION 3: Packaged Goods (Barcode & Expiry OCR) -->
+            <div id="section-packaged" style="display:none; text-align: left;">
+                <p class="modal-subtitle">Scan barcode & printed expiry date stamps</p>
+
+                <!-- Hidden inputs for barcode & ocr -->
+                <input type="file" id="barcode-file-input" accept="image/*" style="display:none" onchange="handleBarcodeFile(this)">
+                <input type="file" id="ocr-file-input" accept="image/*" style="display:none" onchange="handleOcrFile(this)">
+
+                <div class="package-scan-grid">
+                    <div class="package-scan-btn" onclick="document.getElementById('barcode-file-input').click()">
+                        <i class="fas fa-barcode"></i>
+                        <span id="barcode-scan-btn-text">Scan Barcode</span>
+                    </div>
+                    <div class="package-scan-btn" onclick="document.getElementById('ocr-file-input').click()">
+                        <i class="fas fa-calendar-check"></i>
+                        <span id="ocr-scan-btn-text">Scan Expiry OCR</span>
+                    </div>
                 </div>
-                <p id="pred-conf">Confidence: 0%</p>
-                <p id="pred-rec"></p>
+
+                <div class="package-box">
+                    <div class="form-group" style="margin-bottom: 10px;">
+                        <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Product Name</label>
+                        <input type="text" id="pkg-name" placeholder="e.g. Greek Yogurt, Whole Milk" class="form-input" style="width: 100%; padding: 8px 12px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: white;">
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                        <div>
+                            <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Brand</label>
+                            <input type="text" id="pkg-brand" placeholder="e.g. Chobani" class="form-input" style="width: 100%; padding: 8px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: white;">
+                        </div>
+                        <div>
+                            <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Barcode (UPC/EAN)</label>
+                            <input type="text" id="pkg-barcode" placeholder="Optional" class="form-input" style="width: 100%; padding: 8px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: white;">
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                        <div>
+                            <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Location</label>
+                            <select id="pkg-location" style="width: 100%; padding: 8px; background: #1e293b; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: white;">
+                                <option value="fridge">Fridge</option>
+                                <option value="pantry">Pantry</option>
+                                <option value="freezer">Freezer</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Quantity</label>
+                            <input type="number" id="pkg-qty" value="1" min="0.5" step="0.5" style="width: 100%; padding: 8px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: white;">
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 6px;">
+                        <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Expiration Date</label>
+                        <input type="date" id="pkg-expiry" style="width: 100%; padding: 8px 12px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: white;">
+                    </div>
+                    <div id="pkg-ocr-info" style="font-size: 0.75rem; color: var(--accent); margin-top: 4px; display: none;"></div>
+                </div>
+
+                <div class="modal-actions" style="margin-top: 16px;">
+                    <button class="btn btn-outline" onclick="closeScanModal()">Cancel</button>
+                    <button class="btn btn-success" id="btn-pkg-save" onclick="addPackagedItem()">
+                        <span>Add to Kitchen</span> <i class="fas fa-check"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- USER AUTH & PROFILE MODAL -->
+    <div class="modal" id="auth-modal">
+        <div class="modal-content glass-panel" style="max-width: 440px;">
+            <div class="modal-header">
+                <h3 id="auth-modal-title">My Account</h3>
+                <button class="btn-close" onclick="closeAuthModal()"><i class="fas fa-times"></i></button>
             </div>
 
-            <div class="modal-actions">
-                <button class="btn btn-outline" onclick="closeScanModal()">Cancel</button>
-                <button class="btn btn-primary" id="btn-analyze"
-                    onclick="document.getElementById('file-input').click()">
-                    <span>Select Image</span>
-                </button>
-                <button class="btn btn-success" id="btn-save" style="display:none" onclick="saveItem()">
-                    <span>Add to Fridge</span> <i class="fas fa-check"></i>
-                </button>
+            <!-- View 1: When Logged In -->
+            <div id="auth-view-profile" style="display:none;">
+                <div class="user-card">
+                    <div class="user-avatar-large"><i class="fas fa-user"></i></div>
+                    <h3 id="prof-display-name">Demo User</h3>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;" id="prof-email">demo@fridgeassist.local</p>
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                    <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 6px;">Active Kitchen</label>
+                    <select id="user-household-select" onchange="handleHouseholdChange(this.value)" style="width: 100%; padding: 10px; background: #1e293b; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: white;">
+                    </select>
+                </div>
+
+                <div class="modal-actions" style="margin-top: 20px;">
+                    <button class="btn btn-outline" onclick="logoutUser()">Log Out</button>
+                    <button class="btn btn-primary" onclick="closeAuthModal()">Done</button>
+                </div>
+            </div>
+
+            <!-- View 2: When Logged Out (Login / Signup) -->
+            <div id="auth-view-forms">
+                <div class="auth-tabs">
+                    <div class="auth-tab active" id="tab-btn-login" onclick="switchAuthTab('login')">Log In</div>
+                    <div class="auth-tab" id="tab-btn-signup" onclick="switchAuthTab('signup')">Sign Up</div>
+                </div>
+
+                <!-- Login Form -->
+                <form id="form-login" onsubmit="handleLogin(event)">
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Email Address</label>
+                        <input type="email" id="login-email" required class="form-input" style="width: 100%; padding: 10px 12px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: white;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 16px;">
+                        <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Password</label>
+                        <input type="password" id="login-password" required class="form-input" style="width: 100%; padding: 10px 12px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: white;">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-weight: 700;">Log In</button>
+                </form>
+
+                <!-- Signup Form -->
+                <form id="form-signup" style="display:none;" onsubmit="handleSignup(event)">
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Your Full Name</label>
+                        <input type="text" id="signup-name" required class="form-input" style="width: 100%; padding: 10px 12px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: white;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Email Address</label>
+                        <input type="email" id="signup-email" required class="form-input" style="width: 100%; padding: 10px 12px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: white;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 12px;">
+                        <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Password</label>
+                        <input type="password" id="signup-password" required minlength="6" class="form-input" style="width: 100%; padding: 10px 12px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: white;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 16px;">
+                        <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Kitchen / Fridge Name</label>
+                        <input type="text" id="signup-household" placeholder="e.g. My Kitchen Fridge" class="form-input" style="width: 100%; padding: 10px 12px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: white;">
+                    </div>
+                    <button type="submit" class="btn btn-success" style="width: 100%; padding: 12px; font-weight: 700;">Create Account</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ALERTS CENTER MODAL -->
+    <div class="modal" id="alerts-modal">
+        <div class="modal-content glass-panel" style="max-width: 520px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-bell icon-accent"></i> Alert Center</h3>
+                <button class="btn-close" onclick="closeAlertsModal()"><i class="fas fa-times"></i></button>
+            </div>
+
+            <!-- Phone Notifications Banner -->
+            <div style="background: rgba(0, 242, 96, 0.1); border: 1px solid rgba(0, 242, 96, 0.3); border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 15px; display: flex; align-items: center; justify-content: space-between;">
+                <div>
+                    <strong style="font-size: 0.85rem; color: #00f260;"><i class="fas fa-mobile-alt"></i> Mobile Push Alerts</strong>
+                    <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">Receive instant alerts when produce nears expiry.</p>
+                </div>
+                <button class="btn btn-outline" id="btn-push-toggle" onclick="requestPushNotificationPermission()" style="padding: 5px 12px; font-size: 0.75rem;">Enable</button>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <span style="font-size: 0.85rem; color: var(--text-muted);">Active Alerts</span>
+                <button class="btn-sync" onclick="clearAllAlerts()">Dismiss All</button>
+            </div>
+
+            <ul class="inventory-list" id="modal-alerts-list" style="max-height: 380px; overflow-y: auto;">
+                <li class="inventory-item empty-state">No alerts. Everything in your fridge is fresh!</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- HOUSEHOLD MANAGEMENT MODAL -->
+    <div class="modal" id="household-modal">
+        <div class="modal-content glass-panel" style="max-width: 440px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-home icon-accent"></i> Switch Kitchen</h3>
+                <button class="btn-close" onclick="closeHouseholdModal()"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
+                Select a fridge to view or create a new kitchen:
+            </p>
+
+            <div id="household-list-container" style="margin-bottom: 16px;"></div>
+
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 14px;">
+                <label style="font-size: 0.85rem; color: var(--text-muted); display: block; margin-bottom: 4px;">Add New Fridge / Household</label>
+                <div style="display: flex; gap: 8px;">
+                    <input type="text" id="new-hh-name" placeholder="e.g. Office Mini-Fridge" class="form-input" style="flex: 1; padding: 8px 12px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: white;">
+                    <button class="btn btn-primary" onclick="createNewHousehold()" style="padding: 8px 14px;">Add</button>
+                </div>
             </div>
         </div>
     </div>
@@ -154,9 +460,13 @@
             <div class="nav-icon-wrapper"><i class="fas fa-apple-alt nav-icon"></i></div>
             <span>Fridge</span>
         </a>
-        <a href="#" class="nav-item">
-            <div class="nav-icon-wrapper"><i class="fas fa-cog nav-icon"></i></div>
-            <span>Settings</span>
+        <a href="#" class="nav-item" onclick="openAlertsModal()">
+            <div class="nav-icon-wrapper"><i class="fas fa-bell nav-icon"></i></div>
+            <span>Alerts</span>
+        </a>
+        <a href="#" class="nav-item" onclick="openAuthModal()">
+            <div class="nav-icon-wrapper"><i class="fas fa-user nav-icon"></i></div>
+            <span>Profile</span>
         </a>
     </nav>
 

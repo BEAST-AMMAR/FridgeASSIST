@@ -1,8 +1,8 @@
 # ============================================================================
-# .gitignore - Fridge Helper Project
+# FridgeASSIST 2.0 — Production Git Ignore Specification
 # ============================================================================
 
-# Python cache
+# Python Cache & Bytecode
 __pycache__/
 *.py[cod]
 *$py.class
@@ -10,77 +10,70 @@ __pycache__/
 .Python
 
 # Virtual Environments
+.venv/
 venv/
-venv_trash/
 ENV/
 env/
-.venv
-env.bak/
+*.bak/
 venv.bak/
+env.bak/
 
-# Build artifacts
-build/
-dist/
-*.egg-info/
-MANIFEST
-wheels/
-pip-wheel-metadata/
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
 
-# IDEs
+# Local Databases & Dynamic Runtime Storage
+*.db
+*.sqlite
+*.sqlite3
+data/fridgeassist.db
+data/inventory.json
+data/uploads/*
+!data/uploads/.gitkeep
+data/storage/*
+!data/storage/.gitkeep
+data/processed/
+data/raw/
+
+# Heavy Datasets & Compressed Archives (>100MB)
+datasets/
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# Machine Learning Checkpoints & Large Model Binaries (>100MB)
+# (Models can be generated via scripts/train.py or downloaded from release assets)
+models/*.pt
+models/*.pth
+models/*.ckpt
+models/*.bin
+models/*.h5
+!models/.gitkeep
+!models/config.json
+
+# Logs & Temporary Files
+logs/
+*.log
+generation_errors.log
+*.tmp
+temp/
+tmp/
+
+# Secrets, API Keys & Environment Variables
+.env
+.env.local
+*.pem
+*.key
+
+# IDEs & System Metadata
 .vscode/
 .idea/
 *.swp
 *.swo
 *~
-*.sublime-project
-*.sublime-workspace
-
-# Jupyter
-.ipynb_checkpoints/
-*.ipynb
-
-# Data and Models
-data/raw/
-data/processed/
-data/uploads/
-models/
-*.pt
-*.pth
-*.ckpt
-*.pkl
-*.h5
-
-# Executables and Installers
-*.exe
-*.msi
-
-# Results, Logs and Reports
-logs/
-results/
-*.log
-generation_errors.log
-
-# Secrets and environment
-.env
-.env.local
-
-# Temporary files
-*.tmp
-temp/
-tmp/
-
-# OS-specific
 .DS_Store
 Thumbs.db
-
-# Test coverage
-.coverage
-htmlcov/
-.pytest_cache/
-
-# Docker local
-.dockerignore
-
-# Python version file
-python-version
-.python-version
+desktop.ini

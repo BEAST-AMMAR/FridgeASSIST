@@ -1,65 +1,60 @@
-# ============================================================================
-# docker-compose.yml - Multi-container setup (Optional)
-# ============================================================================
-
 version: '3.8'
 
 services:
-  # Main training service
-  fridge-helper-train:
+  # Relational database for multi-tenant isolation and transactional integrity
+  fridgeassist-db:
+    image: postgres:16-alpine
+    container_name: fridgeassist-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: fridgeassist
+      POSTGRES_USER: fridgeassist
+      POSTGRES_PASSWORD: fridgeassist_dev_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fridgeassist -d fridgeassist"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - fridgeassist-network
+
+  # Core API service (FastAPI, Device Gateway, ML Perception, Calibration)
+  fridgeassist-api:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: fridge-helper-train
+    container_name: fridgeassist-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:////app/data/fridgeassist.db  # Or postgresql+psycopg2://fridgeassist:fridgeassist_dev_password@fridgeassist-db:5432/fridgeassist
+      JWT_SECRET: dev-insecure-jwt-secret-replace-in-production
+      JWT_ALGORITHM: HS256
+      ACCESS_TOKEN_EXPIRE_MINUTES: 60
+      REFRESH_TOKEN_EXPIRE_DAYS: 30
+      STORAGE_ROOT: /app/data/storage
+      DEVICE_MAX_DRIFT_SECONDS: 300
+      CORS_ORIGINS: http://localhost:8000,http://127.0.0.1:8000
     volumes:
-      - ./data:/app/data
+      - app_storage:/app/data/storage
       - ./models:/app/models
       - ./logs:/app/logs
       - ./results:/app/results
-    environment:
-      PYTHONUNBUFFERED: 1
-      DEVICE: cpu  # Change to 'cuda' if GPU available
-    command: python src/train.py
-    networks:
-      - fridge-network
-    restart: on-failure
-
-  # Inference/API service (optional)
-  fridge-helper-api:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: fridge-helper-api
-    ports:
-      - "5000:5000"
-    volumes:
-      - ./models:/app/models
-      - ./data:/app/data
-    environment:
-      PYTHONUNBUFFERED: 1
-      FLASK_ENV: production
-      DEVICE: cpu
-    command: python src/api_server.py
     depends_on:
-      - fridge-helper-train
+      fridgeassist-db:
+        condition: service_healthy
     networks:
-      - fridge-network
-    restart: on-failure
+      - fridgeassist-network
 
 networks:
-  fridge-network:
+  fridgeassist-network:
     driver: bridge
 
 volumes:
-  data:
-  models:
-  logs:
-  results:
-
-# ============================================================================
-# Usage:
-# Build: docker-compose build
-# Run: docker-compose up -d
-# Logs: docker-compose logs -f fridge-helper-train
-# Stop: docker-compose down
-# ============================================================================
+  postgres_data:
+  app_storage:

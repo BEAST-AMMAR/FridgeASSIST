@@ -1,16 +1,23 @@
 @echo off
-echo Installing Web Dependencies...
-.\venv\Scripts\pip install fastapi uvicorn python-multipart
+cd /d "%~dp0"
+echo Installing FridgeASSIST 2.0 Dependencies...
+
+if exist .\.venv\Scripts\pip.exe (
+    .\.venv\Scripts\pip.exe install -r requirements.txt
+) else if exist .\venv\Scripts\pip.exe (
+    .\venv\Scripts\pip.exe install -r requirements.txt
+) else (
+    pip install -r requirements.txt
+)
+
 if %errorlevel% neq 0 (
     echo.
-    echo Installation failed inside the virtual environment.
-    echo Please try running this command as Administrator, or check your antivirus.
-    echo.
+    echo Installation failed. Please check error output above.
     pause
     exit /b
 )
+
 echo.
 echo Installation Successful!
 echo Starting Server...
 call .\run_server.bat
-pause

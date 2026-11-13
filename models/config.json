@@ -1,0 +1,22 @@
+{
+    "model_name": "FreshnessCNN",
+    "num_classes": 2,
+    "batch_size": 64,
+    "image_size": 224,
+    "epochs": 10,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "patience": 5,
+    "data_dir": "./data/processed",
+    "models_dir": "./models",
+    "logs_dir": "./logs",
+    "results_dir": "./results",
+    "checkpoint_interval": 5,
+    "spoilage_weight": 2.0,
+    "seed": 42,
+    "device": "cuda",
+    "num_workers": 0,
+    "pin_memory": true,
+    "train_manifest": null,
+    "val_manifest": null
+}

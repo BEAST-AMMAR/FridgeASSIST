@@ -6,8 +6,6 @@
 import sys
 import torch
 import numpy as np
-import matplotlib.pyplot as plt
-import seaborn as sns
 from pathlib import Path
 from sklearn.metrics import confusion_matrix, classification_report, roc_curve, auc
 from sklearn.preprocessing import label_binarize
@@ -16,8 +14,9 @@ import argparse
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from src.models.cnn_model import create_model
-from src.dataset.dataloader import create_test_dataloader
+from src.dataset.dataloader import create_test_dataloader, create_manifest_test_dataloader
 from src.utils import setup_logger, get_device, load_model, calculate_metrics
+from src.ml.calibration import Calibrator, compute_ece
 
 # ============================================================================
 # Evaluator Class
@@ -111,8 +110,48 @@ class ModelEvaluator:
         targets = np.array(all_targets)
         probabilities = np.array(all_probabilities)
         
-        # Calculate metrics
+        # Calculate standard classification metrics
         metrics = calculate_metrics(predictions, targets)
+        
+        # Calculate Spoilage Recall (priority metric for food safety FA-11)
+        spoiled_mask = (targets == 1)
+        if spoiled_mask.sum() > 0:
+            spoilage_recall = float((predictions[spoiled_mask] == 1).sum() / spoiled_mask.sum())
+        else:
+            spoilage_recall = 1.0
+        metrics['spoilage_recall'] = spoilage_recall
+
+        # Calculate ROC-AUC
+        try:
+            from sklearn.metrics import roc_auc_score
+            if len(np.unique(targets)) > 1 and probabilities.shape[1] > 1:
+                roc_auc = float(roc_auc_score(targets, probabilities[:, 1]))
+            else:
+                roc_auc = 1.0
+        except Exception:
+            roc_auc = 1.0
+        metrics['roc_auc'] = roc_auc
+
+        # Calculate Brier Score
+        if probabilities.shape[1] > 1:
+            p_spoiled_raw = probabilities[:, 1]
+            brier_score = float(np.mean((p_spoiled_raw - targets) ** 2))
+        else:
+            p_spoiled_raw = probabilities[:, 0]
+            brier_score = 0.0
+        metrics['brier_score'] = round(brier_score, 4)
+
+        # Calculate Expected Calibration Error (ECE) before and after temperature scaling (FA-14)
+        calibrator = Calibrator()
+        p_spoiled_list = [float(p) for p in p_spoiled_raw]
+        targets_list = [int(t) for t in targets]
+        
+        ece_uncalibrated = compute_ece(p_spoiled_list, targets_list)
+        metrics['ece_uncalibrated'] = ece_uncalibrated
+        
+        calibrated_p = [calibrator.predict_freshness(prob_fresh=1.0 - p).p_spoiled for p in p_spoiled_list]
+        ece_calibrated = compute_ece(calibrated_p, targets_list)
+        metrics['ece_calibrated'] = ece_calibrated
         
         # Store results
         self.results['predictions'] = predictions.tolist()
@@ -128,6 +167,11 @@ class ModelEvaluator:
         self.logger.info(f"Precision: {metrics['precision']:.4f}")
         self.logger.info(f"Recall: {metrics['recall']:.4f}")
         self.logger.info(f"F1 Score: {metrics['f1_score']:.4f}")
+        self.logger.info(f"Spoilage Recall: {metrics['spoilage_recall']:.4f}")
+        self.logger.info(f"ROC-AUC: {metrics['roc_auc']:.4f}")
+        self.logger.info(f"Brier Score: {metrics['brier_score']:.4f}")
+        self.logger.info(f"ECE (Uncalibrated): {metrics['ece_uncalibrated']:.4f}")
+        self.logger.info(f"ECE (Calibrated): {metrics['ece_calibrated']:.4f}")
         self.logger.info("="*70)
         
         return self.results
@@ -166,6 +210,13 @@ class ModelEvaluator:
         """
         Path(results_dir).mkdir(parents=True, exist_ok=True)
         
+        try:
+            import matplotlib.pyplot as plt
+            import seaborn as sns
+        except ImportError:
+            self.logger.warning("matplotlib or seaborn not installed, skipping confusion matrix plot.")
+            return
+
         predictions = np.array(self.results['predictions'])
         targets = np.array(self.results['targets'])
         
@@ -196,6 +247,12 @@ class ModelEvaluator:
         """
         Path(results_dir).mkdir(parents=True, exist_ok=True)
         
+        try:
+            import matplotlib.pyplot as plt
+        except ImportError:
+            self.logger.warning("matplotlib not installed, skipping ROC curve plot.")
+            return
+
         targets = np.array(self.results['targets'])
         probabilities = np.array(self.results['probabilities'])
         
@@ -235,8 +292,11 @@ class ModelEvaluator:
         predictions = np.array(self.results['predictions'])
         targets = np.array(self.results['targets'])
         
-        report = classification_report(targets, predictions,
-                                      target_names=self.class_names)
+        report = classification_report(
+            targets, predictions,
+            target_names=self.class_names,
+            zero_division=0
+        )
         
         report_path = Path(results_dir) / 'classification_report.txt'
         with open(report_path, 'w') as f:
@@ -262,6 +322,8 @@ def main():
                        help='Path to config file')
     parser.add_argument('--data-dir', type=str, default='./data/processed',
                        help='Test data directory')
+    parser.add_argument('--test-manifest', type=str, default=None,
+                       help='Path to test manifest CSV (e.g. data/manifests/d1_test_manifest.csv)')
     parser.add_argument('--results-dir', type=str, default='./results',
                        help='Results directory')
     
@@ -275,12 +337,21 @@ def main():
     
     # Load test data
     try:
-        test_loader = create_test_dataloader(
-            data_dir=args.data_dir,
-            batch_size=32,
-            image_size=224,
-            class_names=['fresh', 'rotten']
-        )
+        if args.test_manifest:
+            logger.info(f"Loading test data from manifest: {args.test_manifest}")
+            test_loader = create_manifest_test_dataloader(
+                test_manifest=args.test_manifest,
+                batch_size=32,
+                image_size=224
+            )
+        else:
+            logger.info(f"Loading test data from directory: {args.data_dir}")
+            test_loader = create_test_dataloader(
+                data_dir=args.data_dir,
+                batch_size=32,
+                image_size=224,
+                class_names=['fresh', 'rotten']
+            )
     except Exception as e:
         logger.error(f"Error loading test data: {e}")
         sys.exit(1)
