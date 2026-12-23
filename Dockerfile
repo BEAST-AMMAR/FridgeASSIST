@@ -24,9 +24,12 @@ RUN pip install --upgrade pip setuptools wheel && \
 # Stage 2: Final hardened runtime container
 FROM python:3.11-slim
 
-# Install runtime C libraries needed by PyTorch / OpenCV
+# Install runtime C libraries needed by PyTorch / OpenCV / pyzbar
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libgomp1 \
+    libzbar0 \
+    libgl1 \
+    libglib2.0-0 \
     curl \
     && rm -rf /var/lib/apt/lists/*
 

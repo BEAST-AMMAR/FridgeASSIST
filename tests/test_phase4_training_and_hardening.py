@@ -178,10 +178,10 @@ class TestProductionHardeningArtifacts:
 
         required_keys = [
             "DATABASE_URL",
-            "JWT_SECRET",
             "STORAGE_ROOT",
             "DEVICE_MAX_DRIFT_SECONDS",
             "CORS_ORIGINS",
         ]
         for key in required_keys:
             assert f"{key}=" in content
+        assert "JWT_SECRET_KEY=" in content or "JWT_SECRET=" in content

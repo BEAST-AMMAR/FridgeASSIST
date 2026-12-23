@@ -18,19 +18,16 @@
 #include <HTTPClient.h>
 #include <time.h>
 #include "mbedtls/md.h"
+#include "secrets.h"
 
 // ============================================================================
-// Network & Server Configuration (Update for your network)
+// Network & Server Configuration (Loaded from gitignored secrets.h)
 // ============================================================================
-const char* WIFI_SSID     = "YOUR_WIFI_SSID";
-const char* WIFI_PASSWORD = "YOUR_WIFI_PASSWORD";
-
-// Server Base URL (e.g., http://192.168.1.100:8000)
-const char* SERVER_BASE_URL = "http://192.168.1.100:8000";
-
-// Pre-Shared Device Identity (Obtained from /api/v1/devices or admin registration)
-const char* DEVICE_ID     = "8d533e2d-a074-4b74-821a-d5fb72bafff6";
-const char* DEVICE_SECRET = "b4f2c9e7a1d3f58204689cbed07142a35689ef0123456789abcdef0123456789";
+const char* WIFI_SSID       = SECRET_WIFI_SSID;
+const char* WIFI_PASSWORD   = SECRET_WIFI_PASSWORD;
+const char* SERVER_BASE_URL = SECRET_SERVER_URL;
+const char* DEVICE_ID       = SECRET_DEVICE_ID;
+const char* DEVICE_SECRET   = SECRET_DEVICE_SECRET;
 
 // Interval in seconds between automatic captures (e.g., 1800s = 30 minutes)
 const uint64_t SLEEP_INTERVAL_SECONDS = 1800;

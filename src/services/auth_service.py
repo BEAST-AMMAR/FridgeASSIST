@@ -1,20 +1,48 @@
 import os
 import uuid
 import hashlib
+import secrets
+import logging
 from datetime import datetime, timedelta, timezone
 from typing import Optional, Tuple, Dict, Any, List
 import jwt
 import bcrypt
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, Header, status
 from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.orm import Session
 
 from src.db.session import get_db
 from src.db.models import User, RefreshToken, HouseholdMember, gen_uuid_str, utc_now
+from src.repositories.household_repository import is_household_member
 
-# Security Configurations
-JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY", "fridgeassist-insecure-secret-key-change-in-prod-32bytes")
-JWT_ALGORITHM = "HS256"
+logger = logging.getLogger("FridgeASSIST.Auth")
+
+DEFAULT_HOUSEHOLD_ID = "demo-household"
+DEFAULT_USER_ID = "demo-user"
+
+# Security Configurations (accept both JWT_SECRET_KEY and JWT_SECRET)
+ENVIRONMENT = os.getenv("ENVIRONMENT", "development").strip().lower()
+_raw_jwt_secret = os.getenv("JWT_SECRET_KEY") or os.getenv("JWT_SECRET")
+
+if ENVIRONMENT == "production":
+    if (
+        not _raw_jwt_secret
+        or len(_raw_jwt_secret) < 32
+        or "insecure" in _raw_jwt_secret.lower()
+        or "change-me" in _raw_jwt_secret.lower()
+    ):
+        raise RuntimeError(
+            "Set a cryptographically strong JWT_SECRET_KEY / JWT_SECRET (>= 32 chars) in production."
+        )
+    JWT_SECRET_KEY = _raw_jwt_secret
+else:
+    if not _raw_jwt_secret:
+        logger.warning("JWT_SECRET_KEY not set in development; using ephemeral per-process secret.")
+        JWT_SECRET_KEY = secrets.token_hex(32)
+    else:
+        JWT_SECRET_KEY = _raw_jwt_secret
+
+JWT_ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")
 ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "15"))
 REFRESH_TOKEN_EXPIRE_DAYS = int(os.getenv("REFRESH_TOKEN_EXPIRE_DAYS", "14"))
 
@@ -160,3 +188,91 @@ def get_current_user(
     if user is None:
         raise credentials_exception
     return user
+
+
+def resolve_request_scope(
+    authorization: Optional[str] = None,
+    requested_household_id: Optional[str] = None,
+    db: Optional[Session] = None,
+    require_authenticated: bool = False,
+) -> Tuple[str, str]:
+    """
+    Strictly resolves (user_id, household_id) with IDOR protection.
+    - If Authorization header is present, it MUST be a valid Bearer JWT; invalid tokens return 401.
+    - Authenticated users can ONLY access households where is_household_member(db, hh, user.id) is True (else 403).
+    - Unauthenticated requests CANNOT access any non-demo household (401), and are rejected in production
+      unless ALLOW_DEMO_MODE=true.
+    """
+    if authorization is not None:
+        if not authorization.startswith("Bearer "):
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Invalid authorization header format",
+                headers={"WWW-Authenticate": "Bearer"},
+            )
+        token = authorization.split(" ", 1)[1].strip()
+        try:
+            payload = jwt.decode(token, JWT_SECRET_KEY, algorithms=[JWT_ALGORITHM])
+            uid = payload.get("sub")
+        except jwt.PyJWTError:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Invalid or expired token",
+                headers={"WWW-Authenticate": "Bearer"},
+            )
+
+        if not uid or db is None:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Could not validate credentials",
+                headers={"WWW-Authenticate": "Bearer"},
+            )
+
+        user = db.query(User).filter(User.id == uid, User.deleted_at.is_(None)).first()
+        if not user:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="User account inactive or not found",
+                headers={"WWW-Authenticate": "Bearer"},
+            )
+
+        if requested_household_id:
+            if not is_household_member(db, requested_household_id, user.id):
+                raise HTTPException(
+                    status_code=status.HTTP_403_FORBIDDEN,
+                    detail="Forbidden household scope",
+                )
+            return user.id, requested_household_id
+
+        membership = (
+            db.query(HouseholdMember)
+            .filter(HouseholdMember.user_id == user.id)
+            .first()
+        )
+        if not membership:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="User has no household membership",
+            )
+        return user.id, membership.household_id
+
+    # No Authorization header supplied
+    env = os.getenv("ENVIRONMENT", "development").strip().lower()
+    allow_demo = os.getenv("ALLOW_DEMO_MODE", "true" if env != "production" else "false").strip().lower() == "true"
+    force_auth = require_authenticated or os.getenv("REQUIRE_AUTH", "false").strip().lower() == "true"
+
+    if force_auth or not allow_demo:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Authentication required",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    if requested_household_id and requested_household_id != DEFAULT_HOUSEHOLD_ID:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Authentication required for non-demo household",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    return DEFAULT_USER_ID, DEFAULT_HOUSEHOLD_ID

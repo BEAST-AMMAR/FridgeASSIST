@@ -170,3 +170,29 @@ class ShelfLifeReference(Base):
     keywords = Column(JSON, nullable=False)
     storage_days = Column(JSON, nullable=False)  # {"pantry": {"min": ..., "max": ...}, "fridge": ..., "freezer": ...}
     tips = Column(Text, nullable=True)
+
+
+class UsedNonce(Base):
+    """Persisted IoT replay-protection nonces with TTL expiration."""
+    __tablename__ = "used_nonces"
+
+    id = Column(String(36), primary_key=True, default=gen_uuid_str)
+    device_id = Column(String(36), nullable=False, index=True)
+    nonce = Column(String(128), nullable=False)
+    expires_at = Column(DateTime(timezone=True), nullable=False, index=True)
+    created_at = Column(DateTime(timezone=True), nullable=False, default=utc_now)
+
+    __table_args__ = (
+        UniqueConstraint("device_id", "nonce", name="uq_used_nonce_device_nonce"),
+    )
+
+
+class PendingScan(Base):
+    """Persisted two-step scan proposals surviving worker restarts and multi-worker setups."""
+    __tablename__ = "pending_scans"
+
+    scan_id = Column(String(36), primary_key=True)
+    household_id = Column(String(36), ForeignKey("households.id", ondelete="CASCADE"), nullable=False, index=True)
+    payload_json = Column(JSON, nullable=False)
+    expires_at = Column(DateTime(timezone=True), nullable=False, index=True)
+    created_at = Column(DateTime(timezone=True), nullable=False, default=utc_now)

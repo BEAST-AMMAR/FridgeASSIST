@@ -7,15 +7,15 @@ services:
     container_name: fridgeassist-db
     restart: unless-stopped
     environment:
-      POSTGRES_DB: fridgeassist
-      POSTGRES_USER: fridgeassist
-      POSTGRES_PASSWORD: fridgeassist_dev_password
+      POSTGRES_DB: ${POSTGRES_DB:-fridgeassist}
+      POSTGRES_USER: ${POSTGRES_USER:-fridgeassist}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
       - "5432:5432"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U fridgeassist -d fridgeassist"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-fridgeassist} -d ${POSTGRES_DB:-fridgeassist}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -32,14 +32,15 @@ services:
     ports:
       - "8000:8000"
     environment:
-      DATABASE_URL: sqlite:////app/data/fridgeassist.db  # Or postgresql+psycopg2://fridgeassist:fridgeassist_dev_password@fridgeassist-db:5432/fridgeassist
-      JWT_SECRET: dev-insecure-jwt-secret-replace-in-production
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-fridgeassist}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@fridgeassist-db:5432/${POSTGRES_DB:-fridgeassist}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?Set a strong >=32-char JWT_SECRET_KEY in .env}
       JWT_ALGORITHM: HS256
       ACCESS_TOKEN_EXPIRE_MINUTES: 60
       REFRESH_TOKEN_EXPIRE_DAYS: 30
       STORAGE_ROOT: /app/data/storage
       DEVICE_MAX_DRIFT_SECONDS: 300
       CORS_ORIGINS: http://localhost:8000,http://127.0.0.1:8000
+      ENVIRONMENT: production
     volumes:
       - app_storage:/app/data/storage
       - ./models:/app/models

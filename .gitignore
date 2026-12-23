@@ -67,6 +67,7 @@ tmp/
 .env.local
 *.pem
 *.key
+firmware/esp32_cam/secrets.h
 
 # IDEs & System Metadata
 .vscode/

@@ -20,41 +20,113 @@ from src.ml.shelf_life_engine import ShelfLifeEngine
 from src.ml.alert_engine import AlertEngine
 from src.ml.shelf_detector import ShelfItemDetector
 from src.repositories.item_repository import ItemRepository
-from src.db.models import FoodItem, ItemEvent, HouseholdMember
+from src.db.models import FoodItem, ItemEvent, HouseholdMember, PendingScan
+from src.db.session import SessionLocal
 
 
 class PendingScanStore:
     """
-    Thread-safe in-memory cache for pending scan proposals before user confirmation.
-    TTL defaults to 15 minutes (900s).
+    Database-backed store for pending scan proposals before user confirmation.
+    Survives server restarts and multi-worker deployments. TTL defaults to 15 minutes (900s).
     """
     def __init__(self, ttl_seconds: int = 900):
         self._ttl = ttl_seconds
-        self._store: Dict[str, Dict[str, Any]] = {}
         self._lock = threading.Lock()
 
-    def put(self, scan_id: str, data: Dict[str, Any]) -> None:
-        with self._lock:
-            data["_expires_at"] = time.time() + self._ttl
-            self._store[scan_id] = data
+    def put(self, scan_id: str, data: Dict[str, Any], db: Optional[Session] = None) -> None:
+        now_dt = datetime.now(timezone.utc)
+        expires_at = now_dt + timedelta(seconds=self._ttl)
+        owns_session = db is None
+        session = db if db is not None else SessionLocal()
+        try:
+            payload = dict(data)
+            household_id = payload.get("household_id", "demo-household")
+            existing = session.query(PendingScan).filter(PendingScan.scan_id == scan_id).first()
+            if existing:
+                existing.payload_json = payload
+                existing.expires_at = expires_at
+            else:
+                record = PendingScan(
+                    scan_id=scan_id,
+                    household_id=household_id,
+                    payload_json=payload,
+                    expires_at=expires_at,
+                    created_at=now_dt,
+                )
+                session.add(record)
+            session.commit()
+        finally:
+            if owns_session:
+                session.close()
 
-    def get(self, scan_id: str) -> Optional[Dict[str, Any]]:
-        with self._lock:
-            data = self._store.get(scan_id)
-            if not data:
+    def get(self, scan_id: str, db: Optional[Session] = None) -> Optional[Dict[str, Any]]:
+        now_dt = datetime.now(timezone.utc)
+        owns_session = db is None
+        session = db if db is not None else SessionLocal()
+        try:
+            record = session.query(PendingScan).filter(PendingScan.scan_id == scan_id).first()
+            if not record:
                 return None
-            if time.time() > data.get("_expires_at", 0):
-                del self._store[scan_id]
+            exp = record.expires_at
+            if exp.tzinfo is None:
+                exp = exp.replace(tzinfo=timezone.utc)
+            if now_dt > exp:
+                session.delete(record)
+                session.commit()
                 return None
-            return data
+            return dict(record.payload_json)
+        finally:
+            if owns_session:
+                session.close()
 
-    def remove(self, scan_id: str) -> None:
-        with self._lock:
-            self._store.pop(scan_id, None)
+    def remove(self, scan_id: str, db: Optional[Session] = None) -> None:
+        owns_session = db is None
+        session = db if db is not None else SessionLocal()
+        try:
+            session.query(PendingScan).filter(PendingScan.scan_id == scan_id).delete(synchronize_session=False)
+            session.commit()
+        finally:
+            if owns_session:
+                session.close()
 
-    def clear(self) -> None:
-        with self._lock:
-            self._store.clear()
+    def list_for_household(self, household_id: str, db: Optional[Session] = None) -> List[Dict[str, Any]]:
+        now_dt = datetime.now(timezone.utc)
+        owns_session = db is None
+        session = db if db is not None else SessionLocal()
+        try:
+            # Prune expired scans first
+            session.query(PendingScan).filter(PendingScan.expires_at <= now_dt).delete(synchronize_session=False)
+            session.commit()
+
+            rows = (
+                session.query(PendingScan)
+                .filter(PendingScan.household_id == household_id)
+                .order_by(PendingScan.created_at.desc())
+                .all()
+            )
+            results = []
+            for row in rows:
+                data = row.payload_json or {}
+                results.append({
+                    "scan_id": row.scan_id,
+                    "image_id": data.get("image_id"),
+                    "proposals": data.get("proposals", []),
+                    "created_at": data.get("created_at"),
+                })
+            return results
+        finally:
+            if owns_session:
+                session.close()
+
+    def clear(self, db: Optional[Session] = None) -> None:
+        owns_session = db is None
+        session = db if db is not None else SessionLocal()
+        try:
+            session.query(PendingScan).delete(synchronize_session=False)
+            session.commit()
+        finally:
+            if owns_session:
+                session.close()
 
 
 _global_scan_store = PendingScanStore(ttl_seconds=900)
@@ -178,7 +250,7 @@ class ScanService:
             "created_at": datetime.now(timezone.utc).isoformat(),
         }
 
-        self.scan_store.put(scan_id, scan_data)
+        self.scan_store.put(scan_id, scan_data, db=db)
 
         return {
             "scan_id": scan_id,
@@ -199,7 +271,7 @@ class ScanService:
         """
         Step 2: Commit confirmed and edited items into inventory within a single transaction.
         """
-        scan_data = self.scan_store.get(scan_id)
+        scan_data = self.scan_store.get(scan_id, db=db)
         if not scan_data:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
@@ -232,8 +304,11 @@ class ScanService:
 
                 # Expiration Date
                 exp_date_raw = item_in.get("expiration_date") or item_in.get("suggested_expiry")
-                if isinstance(exp_date_raw, str):
-                    exp_date = date.fromisoformat(exp_date_raw)
+                if isinstance(exp_date_raw, str) and exp_date_raw.strip():
+                    try:
+                        exp_date = date.fromisoformat(exp_date_raw.strip()[:10])
+                    except ValueError:
+                        exp_date = date.today() + timedelta(days=7)
                 elif isinstance(exp_date_raw, date):
                     exp_date = exp_date_raw
                 else:
@@ -270,7 +345,7 @@ class ScanService:
             db.commit()
 
             # Evict single-use scan proposal from store
-            self.scan_store.remove(scan_id)
+            self.scan_store.remove(scan_id, db=db)
 
             return created_items
 
@@ -441,7 +516,7 @@ class ScanService:
             "created_at": datetime.now(timezone.utc).isoformat(),
             "needs_review": True
         }
-        self.scan_store.put(scan_id, scan_data)
+        self.scan_store.put(scan_id, scan_data, db=db)
 
         # Post an alert so the dashboard alerts the user that an item needs confirmation
         from src.db.models import Alert
@@ -467,18 +542,5 @@ class ScanService:
             "notes": "Low confidence or unconfirmed produce. Saved as pending proposal."
         }
 
-    def get_pending_proposals_for_household(self, household_id: str) -> List[Dict[str, Any]]:
-        with self.scan_store._lock:
-            now = time.time()
-            results = []
-            for scan_id, data in list(self.scan_store._store.items()):
-                if now > data.get("_expires_at", 0):
-                    continue
-                if data.get("household_id") == household_id:
-                    results.append({
-                        "scan_id": scan_id,
-                        "image_id": data.get("image_id"),
-                        "proposals": data.get("proposals", []),
-                        "created_at": data.get("created_at")
-                    })
-            return results
+    def get_pending_proposals_for_household(self, household_id: str, db: Optional[Session] = None) -> List[Dict[str, Any]]:
+        return self.scan_store.list_for_household(household_id, db=db)

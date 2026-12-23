@@ -77,8 +77,12 @@ class ProduceTrainer:
         self.logger.info(f"Model Architecture: {config['arch']}")
         self.logger.info(f"Total Parameters: {total_params:,} (Trainable: {trainable_params:,})")
 
-        # Loss & Optimizer
-        self.criterion = nn.CrossEntropyLoss()
+        # Loss & Optimizer (with optional inverse-frequency class weights to prevent minority recall collapse)
+        class_weights = self._compute_class_weights(config)
+        self.criterion = nn.CrossEntropyLoss(
+            weight=class_weights,
+            label_smoothing=float(config.get("label_smoothing", 0.05)),
+        )
         self.optimizer = optim.AdamW(
             self.model.parameters(),
             lr=config["learning_rate"],
@@ -102,6 +106,42 @@ class ProduceTrainer:
         }
 
         self.best_val_acc = 0.0
+
+    def _compute_class_weights(self, config: Dict[str, Any]) -> torch.Tensor:
+        """Compute smoothed inverse-frequency class weights from training manifest."""
+        import csv
+        import math
+
+        num_classes = int(config.get("num_classes", 50))
+        manifest_path = Path(config.get("train_manifest", "data/manifests/produce50_train_manifest.csv"))
+        classes_path = Path(config.get("classes_json", "data/manifests/produce_50_classes.json"))
+
+        if not manifest_path.exists() or not classes_path.exists():
+            return torch.ones(num_classes, dtype=torch.float32, device=self.device)
+
+        with open(classes_path, "r", encoding="utf-8") as f:
+            class_to_idx = {name: idx for idx, name in enumerate(json.load(f).get("classes", []))}
+
+        counts = [0] * num_classes
+        with open(manifest_path, "r", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                idx = class_to_idx.get(row.get("label") or row.get("class_name"))
+                if idx is not None and 0 <= idx < num_classes:
+                    counts[idx] += 1
+
+        total = sum(counts)
+        if total == 0:
+            return torch.ones(num_classes, dtype=torch.float32, device=self.device)
+
+        # Effective-number / sqrt inverse-frequency weighting, normalized to mean=1.0
+        raw_weights = [
+            math.sqrt(total / max(1, c * num_classes)) if c > 0 else 1.0
+            for c in counts
+        ]
+        mean_w = sum(raw_weights) / len(raw_weights)
+        norm_weights = [min(w / mean_w, 5.0) for w in raw_weights]
+        self.logger.info("Applied smoothed inverse-frequency class weights for minority produce classes.")
+        return torch.tensor(norm_weights, dtype=torch.float32, device=self.device)
 
     def compute_accuracy(self, outputs: torch.Tensor, targets: torch.Tensor, topk: Tuple[int, ...] = (1, 5)) -> Dict[int, float]:
         """Compute top-k accuracy."""

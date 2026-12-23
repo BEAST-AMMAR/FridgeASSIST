@@ -30,6 +30,7 @@ requests>=2.31.0,<3.0.0
 
 # Database & ORM
 SQLAlchemy>=2.0.0
+psycopg2-binary>=2.9.9
 
 # Authentication & Cryptography
 PyJWT>=2.8.0

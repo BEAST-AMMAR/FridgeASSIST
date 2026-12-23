@@ -8,59 +8,92 @@ import hmac
 import hashlib
 import secrets
 import threading
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Optional, Tuple, Dict
 from sqlalchemy.orm import Session
+from sqlalchemy.exc import IntegrityError
 from fastapi import HTTPException, status
 
-from src.db.models import Device, Household
+from src.db.models import Device, Household, UsedNonce
+from src.db.session import SessionLocal
 
 
 class NonceReplayGuard:
     """
-    Sliding window cache for nonces to prevent replay attacks.
-    Maintains (device_id, nonce) pairs with an expiration epoch.
-    Thread-safe with periodic eviction of expired entries.
+    Database-backed sliding window cache for nonces to prevent replay attacks
+    across server restarts and multi-worker deployments.
     """
     def __init__(self, ttl_seconds: int = 600):
         self._ttl = ttl_seconds
-        self._cache: Dict[Tuple[str, str], float] = {}
         self._lock = threading.Lock()
         self._last_prune = time.time()
 
-    def check_and_record(self, device_id: str, nonce: str) -> bool:
+    def check_and_record(self, device_id: str, nonce: str, db: Optional[Session] = None) -> bool:
         """
         Returns True if the nonce is fresh and recorded.
         Returns False if the nonce is a duplicate (replay detected).
         """
-        now = time.time()
-        key = (device_id, nonce)
+        now_dt = datetime.now(timezone.utc)
+        expires_at = now_dt + timedelta(seconds=self._ttl)
+        owns_session = db is None
+        session = db if db is not None else SessionLocal()
 
-        with self._lock:
-            # Periodic prune every 60 seconds
-            if now - self._last_prune > 60:
-                self._prune(now)
+        try:
+            with self._lock:
+                if time.time() - self._last_prune > 60:
+                    self._prune_db(session, now_dt)
 
-            if key in self._cache:
-                expires_at = self._cache[key]
-                if now < expires_at:
-                    return False  # Replay detected
-                # Expired entry, allow re-use after TTL
-                del self._cache[key]
+            # Remove expired entry for this (device_id, nonce) if any
+            existing = (
+                session.query(UsedNonce)
+                .filter(UsedNonce.device_id == device_id, UsedNonce.nonce == nonce)
+                .first()
+            )
+            if existing:
+                exp = existing.expires_at
+                if exp.tzinfo is None:
+                    exp = exp.replace(tzinfo=timezone.utc)
+                if now_dt < exp:
+                    return False
+                session.delete(existing)
+                session.flush()
 
-            self._cache[key] = now + self._ttl
+            record = UsedNonce(
+                device_id=device_id,
+                nonce=nonce,
+                expires_at=expires_at,
+                created_at=now_dt,
+            )
+            session.add(record)
+            session.commit()
             return True
+        except IntegrityError:
+            session.rollback()
+            return False
+        finally:
+            if owns_session:
+                session.close()
 
-    def _prune(self, now: float) -> None:
-        self._last_prune = now
-        expired = [k for k, exp in self._cache.items() if now >= exp]
-        for k in expired:
-            del self._cache[k]
+    def _prune_db(self, session: Session, now_dt: datetime) -> None:
+        self._last_prune = time.time()
+        try:
+            session.query(UsedNonce).filter(UsedNonce.expires_at <= now_dt).delete(synchronize_session=False)
+            session.commit()
+        except Exception:
+            session.rollback()
 
-    def clear(self) -> None:
-        with self._lock:
-            self._cache.clear()
+    def clear(self, db: Optional[Session] = None) -> None:
+        owns_session = db is None
+        session = db if db is not None else SessionLocal()
+        try:
+            session.query(UsedNonce).delete(synchronize_session=False)
+            session.commit()
             self._last_prune = time.time()
+        except Exception:
+            session.rollback()
+        finally:
+            if owns_session:
+                session.close()
 
 
 # Singleton replay guard instance across the service
@@ -153,8 +186,8 @@ class DeviceGateway:
                 detail=f"Timestamp outside acceptable drift window (+/- {max_drift_seconds}s)"
             )
 
-        # 3. Replay Protection via Nonce Cache
-        if not self.replay_guard.check_and_record(device_id, nonce):
+        # 3. Replay Protection via Persisted Nonce Store
+        if not self.replay_guard.check_and_record(device_id, nonce, db=db):
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
                 detail="Nonce has already been used (replay attack detected)"
